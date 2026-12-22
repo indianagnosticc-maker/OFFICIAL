@@ -2886,16 +2886,28 @@ window.__nyChatJump = (function(){
     box.style.scrollBehavior = restoreBehavior;
   }
   function followBottom(){
-    const from = box.scrollTop, prev = box.style.scrollBehavior;
+    const from = box.scrollTop;
+    const target = box.scrollHeight - box.clientHeight;
+    const d = target - from;
+    if (d < 1) return;
+    if (document.documentElement.getAttribute('data-p-rm') === '1' || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      box.scrollTop = target;
+      return;
+    }
+    stopFollow();
+    restoreBehavior = box.style.scrollBehavior;
     box.style.scrollBehavior = 'auto';
-    box.scrollTop = box.scrollHeight;
-    box.style.scrollBehavior = prev;
-    const d = Math.min(box.scrollTop - from, box.clientHeight);
-    if (d < 1 || document.documentElement.getAttribute('data-p-rm') === '1' || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const view = box.getBoundingClientRect();
-    [...box.children].filter(el => { const r = el.getBoundingClientRect(); return r.height && r.bottom > view.top - d && r.top < view.bottom; })
-      .forEach(el => el.animate([{ translate: '0 ' + d + 'px' }, { translate: '0 0' }],
-        { duration: 300, easing: 'cubic-bezier(.22,1,.36,1)', composite: 'add' }));
+    const dur = Math.min(340, Math.max(220, d * 0.9));
+    let start = 0;
+    const step = (now) => {
+      if (!start) start = now;
+      const t = Math.min(1, (now - start) / dur);
+      const e = 1 - Math.pow(1 - t, 3);
+      box.scrollTop = from + d * e;
+      if (t < 1) followRaf = requestAnimationFrame(step);
+      else { followRaf = 0; box.style.scrollBehavior = restoreBehavior; }
+    };
+    followRaf = requestAnimationFrame(step);
   }
   function scrollToBottom(smooth = true){
     if (!box) return;
