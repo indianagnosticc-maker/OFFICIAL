@@ -1304,7 +1304,7 @@ function renderMessagesNow(chatId, items) {
   } else if (addedNew) {
     if (addedMine || nearBottom || forceSend) {
       window.__nyChatJump?.setUnreadCount(0);
-      requestAnimationFrame(() => window.__nyChatJump?.scrollToBottom(true));
+      window.__nyChatJump?.scrollToBottom(true);
     } else if (addedPeerCount > 0) {
       window.__nyChatJump?.addUnread(addedPeerCount);
     }
@@ -2158,7 +2158,6 @@ async function handleSendMessage() {
   input.focus();
   window.__nyForceScrollAt = Date.now() + 2600;
   window.__nyChatJump?.setUnreadCount(0);
-  window.__nyChatJump?.scrollToBottom(true);
 
   const cId = activeChatId;
   const peer = activePeer;
