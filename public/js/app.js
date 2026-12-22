@@ -2894,8 +2894,11 @@ window.__nyChatJump = (function(){
     if (d < 1 || document.documentElement.getAttribute('data-p-rm') === '1' || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const view = box.getBoundingClientRect();
     [...box.children].filter(el => { const r = el.getBoundingClientRect(); return r.height && r.bottom > view.top - d && r.top < view.bottom; })
-      .forEach(el => el.animate([{ translate: '0 ' + d + 'px' }, { translate: '0 0' }],
-        { duration: 380, easing: 'cubic-bezier(.3,.65,.45,1)', composite: 'add', fill: 'backwards' }));
+      .forEach(el => {
+        el.getAnimations().forEach(a => a.cancel());
+        el.animate([{ translate: '0 ' + d + 'px' }, { translate: '0 0' }],
+          { duration: 380, easing: 'cubic-bezier(.3,.65,.45,1)', fill: 'backwards' });
+      });
   }
   function scrollToBottom(smooth = true, minD = 0){
     if (!box) return;
