@@ -2153,6 +2153,7 @@ async function handleSendMessage() {
     return;
   }
 
+  window.__nyCancelResizeAnim?.();
   input.value = '';
   input.style.height = '36px';
   $('btnSendMessage')?.classList.remove('can-send');
@@ -2893,12 +2894,18 @@ window.__nyChatJump = (function(){
     const d = Math.min(Math.max(box.scrollTop - from, minD), box.clientHeight);
     if (d < 1 || document.documentElement.getAttribute('data-p-rm') === '1' || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const view = box.getBoundingClientRect();
-    [...box.children].filter(el => { const r = el.getBoundingClientRect(); return r.height && r.bottom > view.top - d && r.top < view.bottom; })
-      .forEach(el => {
-        el.getAnimations().forEach(a => a.cancel());
-        el.animate([{ translate: '0 ' + d + 'px' }, { translate: '0 0' }],
-          { duration: 380, easing: 'cubic-bezier(.3,.65,.45,1)', fill: 'backwards' });
-      });
+    const els = [...box.children].filter(el => { const r = el.getBoundingClientRect(); return r.height && r.bottom > view.top - d && r.top < view.bottom; });
+    let carry = 0;
+    els.forEach(el => {
+      const t = getComputedStyle(el).translate;
+      if (t && t !== 'none') { const y = parseFloat(t.split(' ')[1]); if (y > carry) carry = y; }
+    });
+    els.forEach(el => {
+      el.getAnimations().forEach(a => { if (a.id === 'ny-slide') a.cancel(); });
+      const anim = el.animate([{ translate: '0 ' + (d + carry) + 'px' }, { translate: '0 0' }],
+        { duration: 380, easing: 'cubic-bezier(.3,.65,.45,1)', fill: 'backwards' });
+      anim.id = 'ny-slide';
+    });
   }
   function scrollToBottom(smooth = true, minD = 0){
     if (!box) return;
