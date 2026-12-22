@@ -1228,6 +1228,7 @@ function renderMessagesNow(chatId, items) {
   let addedNew = false;
   let addedPeerCount = 0;
   let addedMine = false;
+  let addedHeight = 0;
   let lastDay = null;
 
   items.forEach(({ id, msg }) => {
@@ -1273,7 +1274,7 @@ function renderMessagesNow(chatId, items) {
       addedNew = true;
       if (row.classList.contains('is-mine')) addedMine = true;
       else addedPeerCount++;
-      if (initial) frag.appendChild(row); else anchor.after(row);
+      if (initial) frag.appendChild(row); else { anchor.after(row); addedHeight += row.offsetHeight + 8; }
     } else {
       if (row.__sig === sig && row.__time !== timeStr) {
         row.__time = timeStr;
@@ -1304,7 +1305,7 @@ function renderMessagesNow(chatId, items) {
   } else if (addedNew) {
     if (addedMine || nearBottom || forceSend) {
       window.__nyChatJump?.setUnreadCount(0);
-      window.__nyChatJump?.scrollToBottom(true);
+      window.__nyChatJump?.scrollToBottom(true, addedHeight);
     } else if (addedPeerCount > 0) {
       window.__nyChatJump?.addUnread(addedPeerCount);
     }
@@ -2884,19 +2885,19 @@ window.__nyChatJump = (function(){
     followRaf = 0;
     box.style.scrollBehavior = restoreBehavior;
   }
-  function followBottom(){
+  function followBottom(minD = 0){
     const from = box.scrollTop, prev = box.style.scrollBehavior;
     box.style.scrollBehavior = 'auto';
     box.scrollTop = box.scrollHeight;
     box.style.scrollBehavior = prev;
-    const d = Math.min(box.scrollTop - from, box.clientHeight);
+    const d = Math.min(Math.max(box.scrollTop - from, minD), box.clientHeight);
     if (d < 1 || document.documentElement.getAttribute('data-p-rm') === '1' || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const view = box.getBoundingClientRect();
     [...box.children].filter(el => { const r = el.getBoundingClientRect(); return r.height && r.bottom > view.top - d && r.top < view.bottom; })
       .forEach(el => el.animate([{ translate: '0 ' + d + 'px' }, { translate: '0 0' }],
         { duration: 380, easing: 'cubic-bezier(.3,.65,.45,1)', composite: 'add', fill: 'backwards' }));
   }
-  function scrollToBottom(smooth = true){
+  function scrollToBottom(smooth = true, minD = 0){
     if (!box) return;
     window.__nyCancelResizeAnim?.();
     stopFollow();
@@ -2906,7 +2907,7 @@ window.__nyChatJump = (function(){
       box.scrollTop = box.scrollHeight;
       box.style.scrollBehavior = prev;
     } else {
-      followBottom();
+      followBottom(minD);
     }
     setUnreadCount(0);
   }
