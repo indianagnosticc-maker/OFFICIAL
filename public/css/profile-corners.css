@@ -1,0 +1,45 @@
+:root:root:root:root:root:root:root:root .pc-wrap .pc-card{border-radius:26px 26px 0 0}
+:root:root:root:root:root:root:root:root .pc-wrap .pc-card .pc-grab{top:10px;width:32px;height:4.5px;margin-left:-16px}
+:root:root:root:root:root:root:root:root .pc-wrap .pc-card .pc-btns{display:flex;align-items:stretch;width:auto;height:38px;padding:0;gap:0;border-radius:19px;overflow:hidden;background:#1d1f24!important;box-shadow:0 0 0 1px rgba(255,255,255,.07)}
+:root:root:root:root:root:root:root:root .pc-wrap .pc-card .pc-btns .pc-main,:root:root:root:root:root:root:root:root .pc-wrap .pc-card .pc-btns .pc-dots{flex:none;display:grid;place-items:center;width:40px;height:38px;padding:0;border-radius:0;background:transparent!important;color:#fff!important;box-shadow:none;filter:none}
+:root:root:root:root:root:root:root:root .pc-wrap .pc-card .pc-btns .pc-main span{display:none}
+:root:root:root:root:root:root:root:root .pc-wrap .pc-card .pc-btns svg{width:19px;height:19px}
+:root:root:root:root:root:root:root:root .pc-wrap .pc-card .pc-btns .pc-dots svg{width:22px;height:22px;transform:none;fill:currentColor;stroke:none}
+:root:root:root:root:root:root:root:root .pc-wrap .pc-card .pc-btns .pc-main:active,:root:root:root:root:root:root:root:root .pc-wrap .pc-card .pc-btns .pc-dots:active{background:rgba(255,255,255,.1)!important;transform:none}
+:root:root:root:root:root:root:root:root .pc-wrap .pc-card .pc-scroll .pc-chips{flex-wrap:nowrap;gap:12px;justify-content:center}
+:root:root:root:root:root:root:root:root .pc-wrap .pc-card .pc-scroll .pc-chips .pc-chip{flex:none;min-width:0}
+:root:root:root:root:root:root:root:root .pc-wrap .pc-card .pc-scroll .pc-chips .pc-chip .pc-b{width:38px!important;height:38px!important}
+:root:root:root:root:root:root:root:root .pc-wrap .pc-card .pc-scroll .pc-chips .pc-chip .pc-b svg{width:25px!important;height:25px!important}
+:root:root:root:root:root:root:root:root .pc-wrap .pc-card .pc-scroll{display:flex!important;flex-direction:column;align-items:center}
+:root:root:root:root:root:root:root:root .pc-wrap .pc-card .pc-scroll .pc-bio{order:0;width:100%;margin:0;text-align:center}
+:root:root:root:root:root:root:root:root .pc-wrap .pc-card .pc-scroll .pc-meta{order:1;width:100%;justify-content:center;gap:14px;margin-top:12px;font-size:13.5px;opacity:1}
+:root:root:root:root:root:root:root:root .pc-wrap .pc-card .pc-scroll .pc-meta span{gap:10px}
+:root:root:root:root:root:root:root:root .pc-wrap .pc-card .pc-scroll .pc-meta svg{width:18px;height:18px}
+:root:root:root:root:root:root:root:root .pc-wrap .pc-card .pc-scroll .pc-chips{order:2;width:100%;justify-content:center;margin-top:15px}
+:root:root:root:root:root:root:root:root .pc-wrap .pc-card{--pcT:#fff;--pcM:#a7afbd;--pcq:0}
+:root:root:root:root:root:root:root:root .pc-wrap .pc-card .pc-name{color:var(--pcT)!important;color:color-mix(in srgb,#fff calc(var(--pcq) * 100%),var(--pcT))!important}
+:root:root:root:root:root:root:root:root .pc-wrap .pc-card .pc-user{color:var(--pcM)!important;color:color-mix(in srgb,#fff calc(var(--pcq) * 100%),var(--pcM))!important}
+:root:root:root:root:root:root:root:root .pc-wrap .pc-card .pc-bio{color:var(--pcT)!important}
+:root:root:root:root:root:root:root:root .pc-wrap .pc-card .pc-scroll .pc-meta{color:var(--pcM)!important}
+:root:root:root:root:root:root:root:root:not([data-theme="dark"]) .pc-wrap .pc-card{--pcT:#111418;--pcM:#6b7280;--text-main:#111418;--text-muted:#6b7280;--card-bg:#ffffff;--surface-subtle:#f1f3f6;--border-subtle:rgba(0,0,0,.08);background:#ffffff!important;color:#111418!important}
+:root:root:root:root:root:root:root:root:not([data-theme="dark"]) .pc-wrap .pc-card .pc-bg{background:#e9ecf1!important}
+:root:root:root:root:root:root:root:root:not([data-theme="dark"]) .pc-wrap .pc-card .pc-name,:root:root:root:root:root:root:root:root:not([data-theme="dark"]) .pc-wrap .pc-card .pc-user{text-shadow:none!important}
+:root:root:root:root:root:root:root:root:not([data-theme="dark"]) .pc-wrap .pc-card .pc-meta b{background:rgba(0,0,0,.22)!important}
+:root:root:root:root:root:root:root:root:not([data-theme="dark"]) .pc-wrap .pc-card .pc-grab{background:rgba(0,0,0,.22)!important}
+:root:root:root:root:root:root:root:root:not([data-theme="dark"]) .pc-wrap .pc-card .pc-btns{background:#fff!important;box-shadow:0 2px 10px rgba(0,0,0,.10),0 1px 3px rgba(0,0,0,.06)}
+:root:root:root:root:root:root:root:root:not([data-theme="dark"]) .pc-wrap .pc-card .pc-btns .pc-main,:root:root:root:root:root:root:root:root:not([data-theme="dark"]) .pc-wrap .pc-card .pc-btns .pc-dots{color:#111418!important;background:transparent!important}
+:root:root:root:root:root:root:root:root:not([data-theme="dark"]) .pc-wrap .pc-card .pc-btns .pc-main:active,:root:root:root:root:root:root:root:root:not([data-theme="dark"]) .pc-wrap .pc-card .pc-btns .pc-dots:active{background:rgba(0,0,0,.08)!important}
+:root:root:root:root:root:root:root:root:not([data-theme="dark"]) .pc-wrap .pc-pop{background:rgba(255,255,255,.98);color:#111418;box-shadow:0 12px 34px rgba(15,23,42,.18),0 0 0 1px rgba(0,0,0,.05)}
+:root:root:root:root:root:root:root:root:not([data-theme="dark"]) .pc-wrap .pc-pop .pc-lrow,:root:root:root:root:root:root:root:root:not([data-theme="dark"]) .pc-wrap .pc-pop .pc-pop-h button{color:#111418}
+:root:root:root:root:root:root:root:root:not([data-theme="dark"]) .pc-wrap .pc-pop .pc-lrow:active{background:rgba(0,0,0,.06)}
+:root:root:root:root:root:root:root:root:not([data-theme="dark"]) .pc-wrap .pc-pop .pc-sep{background:rgba(0,0,0,.1)}
+:root:root:root:root:root:root:root:root .pc-wrap.hx .pc-card{transition:transform .42s cubic-bezier(.32,.72,0,1),translate .5s cubic-bezier(.22,1,.36,1)!important;backface-visibility:hidden}
+:root:root:root:root:root:root:root:root .pc-wrap.hx .pc-card .pc-bg>img,:root:root:root:root:root:root:root:root .pc-wrap.hx .pc-card .pc-bg{transition:none!important}
+.composer-textarea.fx,.composer-textarea.fx:focus{color:transparent!important;-webkit-text-fill-color:transparent!important}
+.composer-textarea.fx::selection{color:transparent!important;-webkit-text-fill-color:transparent!important;background:rgba(128,128,128,.38)}
+#fmtMirror{z-index:1;margin:0;border:0;text-indent:0;word-spacing:normal}
+.pc-wrap .pc-card .pc-scroll { transition: opacity 180ms ease !important; }
+.pc-wrap.pc-flight .pc-sp,
+.pc-wrap.pc-flight .pc-card .pc-scroll { transition: none !important; }
+.pc-wrap.pc-flight .pc-card .pc-scroll { opacity: 0 !important; }
+.pc-wrap .pc-card .pc-scroll { opacity: 1; }

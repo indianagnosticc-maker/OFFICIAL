@@ -1,0 +1,80 @@
+.msg-quote-content { display: block; min-width: 0; }
+.msg-quote-content b, .msg-quote-content > span { display: inline !important; }
+.msg-quote-content > span { white-space: pre-wrap !important; overflow-wrap: anywhere; word-break: normal; }
+:root:not([data-p-bub="1"]) .chat-message-row.dc-row .dc-reply {
+  display: flex !important; align-items: flex-start !important; flex-wrap: nowrap !important;
+  white-space: normal !important; overflow: visible !important;
+}
+:root:not([data-p-bub="1"]) .chat-message-row.dc-row .dc-reply .dc-qcontent {
+  display: block !important; flex: 1 1 auto !important; min-width: 0 !important;
+  white-space: normal !important; overflow: visible !important;
+}
+:root:not([data-p-bub="1"]) .chat-message-row.dc-row .dc-reply .dc-qn,
+:root:not([data-p-bub="1"]) .chat-message-row.dc-row .dc-reply .dc-qt {
+  display: inline !important; flex: none !important; max-width: none !important;
+  white-space: pre-wrap !important; overflow: visible !important; text-overflow: clip !important;
+  overflow-wrap: anywhere; word-break: normal;
+}
+.reply-bar-body b, .reply-bar-body span { display: inline !important; }
+.reply-bar-body span { white-space: pre-wrap !important; overflow-wrap: anywhere; word-break: normal; }
+
+:root:not([data-p-bub="1"]) .chat-message-row.dc-row .dc-reply .dc-qav {
+  width: 16px !important; height: 16px !important; min-width: 16px !important; min-height: 16px !important;
+  aspect-ratio: 1 / 1 !important; border-radius: 50% !important; overflow: hidden !important;
+  clip-path: circle(50% at 50% 50%) !important; flex: 0 0 16px !important;
+}
+:root:not([data-p-bub="1"]) .chat-message-row.dc-row .dc-reply .dc-qav img {
+  display: block !important; width: 100% !important; height: 100% !important;
+  min-width: 100% !important; min-height: 100% !important; object-fit: cover !important;
+  border-radius: 50% !important;
+}
+
+#directsListContainer .chat-card::after { display: none !important; }
+#messagesContainer .chat-message-row .msg-avatar,
+#messagesContainer .chat-message-row .msg-avatar:active,
+#messagesContainer .chat-message-row .msg-avatar:focus,
+#messagesContainer .chat-message-row .msg-avatar:focus-visible,
+#messagesContainer .chat-message-row .msg-avatar img,
+#messagesContainer .chat-message-row .msg-sender-name,
+#messagesContainer .chat-message-row .msg-sender-name:active,
+#messagesContainer .chat-message-row .msg-sender-name:focus,
+#messagesContainer .chat-message-row .msg-sender-name:focus-visible,
+#messagesContainer .chat-message-row .dc-name,
+#messagesContainer .chat-message-row .dc-name:active,
+#messagesContainer .chat-message-row .dc-name:focus,
+#messagesContainer .chat-message-row .dc-name-t,
+#messagesContainer .chat-message-row .dc-name-t:active,
+#messagesContainer .chat-message-row .dc-name-t:focus {
+  transform: none !important;
+  scale: none !important;
+  animation: none !important;
+  transition: none !important;
+  filter: none !important;
+  box-shadow: none !important;
+  outline: none !important;
+  opacity: 1 !important;
+  -webkit-tap-highlight-color: transparent !important;
+  touch-action: manipulation;
+}
+#messagesContainer .chat-message-row .msg-avatar:active *,
+#messagesContainer .chat-message-row .msg-sender-name:active *,
+#messagesContainer .chat-message-row .dc-name:active * {
+  transform: none !important;
+  animation: none !important;
+  transition: none !important;
+  filter: none !important;
+  box-shadow: none !important;
+}
+.msg-bubble-wrap > .dc-conn { display: none; }
+:root:not([data-p-bub="1"]) .chat-message-row.dc-row.grp-start .msg-bubble-wrap > .dc-conn {
+  display: block; grid-column: 1; grid-row: 1; align-self: stretch; justify-self: start;
+  width: 25px; margin: 8px 0 -38px 18px; box-sizing: border-box; pointer-events: none;
+  border-left: 2px solid rgba(127,127,127,.5); border-top: 2px solid rgba(127,127,127,.5);
+  border-top-left-radius: 9px;
+}
+:root[data-p-mav="0"] .msg-bubble-wrap > .dc-conn { display: none !important; }
+:root:not([data-p-bub="1"]) .chat-message-row.dc-row.grp-start .msg-bubble-wrap > .dc-av { position: relative; z-index: 1; }
+
+:root .chat-message-row.flash .msg-bubble { animation: none !important; }
+.chat-message-row.flash { animation: dcJumpFlash 2.2s ease !important; border-radius: 10px; }
+@keyframes dcJumpFlash { 0%, 45% { background: rgba(127,127,127,.10); } 100% { background: rgba(127,127,127,0); } }

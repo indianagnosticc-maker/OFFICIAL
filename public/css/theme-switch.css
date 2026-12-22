@@ -1,0 +1,36 @@
+html.no-theme-anim *, html.no-theme-anim *::before, html.no-theme-anim *::after {
+  backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
+}
+.chat-card { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
+.chat-card.menu-active { background: color-mix(in srgb, var(--text-main) 8%, transparent) !important; }
+.chat-card-time .cc-mini { display: inline-block; width: 12px; height: 12px; vertical-align: -2px; margin-right: 4px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; opacity: .85; }
+.tab-badge.badge-muted { background: var(--text-muted) !important; box-shadow: none !important; }
+
+:root[data-p-bub="1"]:not([data-p-mav="0"]) .chat-message-row.dc-row .msg-bubble-wrap { position: relative; box-sizing: border-box; padding-left: 38px; }
+:root[data-p-bub="1"]:not([data-p-mav="0"]) .chat-message-row.dc-row.is-mine .msg-bubble-wrap { padding-left: 0; padding-right: 38px; }
+:root[data-p-bub="1"]:not([data-p-mav="0"]) .chat-message-row.dc-row .msg-bubble-wrap > .dc-av { display: grid; position: absolute; left: 0; bottom: 0; width: 30px; height: 30px; margin: 0; font-size: 12px; }
+:root[data-p-bub="1"]:not([data-p-mav="0"]) .chat-message-row.dc-row.is-mine .msg-bubble-wrap > .dc-av { left: auto; right: 0; }
+:root[data-p-bub="1"]:not([data-p-mav="0"]) .chat-message-row.dc-row .msg-bubble-wrap:has(> .seen-tag) > .dc-av { bottom: 14px; }
+:root[data-p-bub="1"] .chat-message-row.dc-row.is-mine .msg-bubble-wrap > .dc-av { display: none !important; }
+:root[data-p-bub="1"]:not([data-p-mav="0"]) .chat-message-row.dc-row.is-mine .msg-bubble-wrap { padding-right: 0 !important; }
+:root[data-p-bub="1"] .chat-message-row.dc-row:not(.grp-end) .msg-bubble-wrap > .dc-av { visibility: hidden !important; }
+.composer-inner:focus-within { border-color: var(--border-subtle) !important; box-shadow: var(--shadow-sm) !important; }
+:root:not([data-p-bub="1"]) #rowChatAvatars { opacity: .4; pointer-events: none; }
+:root:not([data-p-bub="1"]) #settingsDrawer #rowChatCompact { opacity: .42 !important; pointer-events: none; }
+html { -webkit-tap-highlight-color: transparent; touch-action: manipulation; text-size-adjust: 100%; }
+#screenChat > .chat-top-header {
+  backdrop-filter: blur(12px) saturate(1.25) !important;
+  -webkit-backdrop-filter: blur(12px) saturate(1.25) !important;
+}
+:root[data-theme="dark"] .search-container {
+  backdrop-filter: blur(8px) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+}
+.messages-container > .chat-message-row, .messages-container > .message-date-divider { transition: opacity .2s ease !important; }
+.messages-container.menu-open > :not(.menu-active):not(#typingIndicator) { filter: none !important; opacity: .28; }
+.messages-container, .inbox-scroll-body { -webkit-overflow-scrolling: touch; overscroll-behavior: contain; }
+.chat-card, .chat-message-row { backface-visibility: hidden; }
+body, .device-wrapper, .screen, #screenChat { overflow: clip !important; }
+#screenChat > .chat-top-header { transform: none !important; }
+.messages-container .msg-bubble { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }

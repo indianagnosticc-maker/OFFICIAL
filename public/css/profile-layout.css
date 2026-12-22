@@ -1,0 +1,119 @@
+.pc-wrap .pc-card { container-type: inline-size; --pc-img: min(100cqw, calc(var(--pc-h, 100dvh) * .54)); }
+.pc-wrap .pc-card .pc-bg { height: auto !important; aspect-ratio: 1 / 1; max-height: calc(var(--pc-h, 100dvh) * .54); }
+.pc-wrap.tall .pc-card .pc-sp { height: calc(var(--pc-img) - 48px); }
+.pc-wrap .pc-card .pc-bg > img.pc-fg {
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 66%, rgba(0,0,0,.82) 76%, rgba(0,0,0,.45) 87%, rgba(0,0,0,.12) 95%, transparent 100%) !important;
+  mask-image: linear-gradient(to bottom, #000 0%, #000 66%, rgba(0,0,0,.82) 76%, rgba(0,0,0,.45) 87%, rgba(0,0,0,.12) 95%, transparent 100%) !important;
+}
+.pc-wrap.tall .pc-card .pc-scroll { max-height: max(96px, calc(var(--pc-h, 100dvh) - var(--pc-img) - 200px)); }
+:root:root:root:root:root:root[data-theme="dark"] {
+  --text-main: #ffffff;
+  --icon-fg: #ffffff;
+  --hdr-ico: #ffffff;
+  --bubble-incoming-text: #ffffff;
+}
+:root:root:root:root:root:root[data-theme="dark"]:not([data-p-hc="1"]) {
+  --text-muted: rgba(255, 255, 255, 0.62);
+  --dp-label: rgba(255, 255, 255, 0.6);
+}
+:root[data-theme="dark"] .hdr-layer #inboxTabBar .inbox-tab { color: rgba(255, 255, 255, 0.6); }
+:root[data-theme="dark"] .hdr-layer #inboxTabBar .inbox-tab.active { color: #ffffff; }
+:root[data-theme="dark"] .hdr-title,
+:root[data-theme="dark"] #paneRooms::before,
+:root[data-theme="dark"] #roomGroups .rg-layer:first-child::before,
+:root[data-theme="dark"] #chatHeaderTitle,
+:root[data-theme="dark"] .pc-name,
+:root[data-theme="dark"] .pc-sh-top h3,
+:root[data-theme="dark"] .auth-card h2,
+:root[data-theme="dark"] .chat-card-name,
+:root[data-theme="dark"] #paneRooms .ai-companion-card > div > div:first-child,
+:root[data-theme="dark"] .rg-row,
+:root[data-theme="dark"] .yg-jn,
+:root[data-theme="dark"] .chat-message-row:not(.is-mine) .msg-bubble,
+:root[data-theme="dark"] .pc-f input,
+:root[data-theme="dark"] .pc-f textarea,
+:root[data-theme="dark"] .pc-f select,
+:root[data-theme="dark"] #settingsDrawer:not(.dp-ctx) .settings-main-title,
+:root[data-theme="dark"] #settingsDrawer:not(.dp-ctx) #drawerTitle,
+:root[data-theme="dark"] .hdr-pop .hdr-pop-item,
+:root[data-theme="dark"] #msgMenu .msg-menu-row,
+:root[data-theme="dark"] .pc-lrow span,
+:root[data-theme="dark"][data-p-amoled="1"] .hdr-title,
+:root[data-theme="dark"][data-p-amoled="1"] #paneRooms::before,
+:root[data-theme="dark"][data-p-amoled="1"] #roomGroups .rg-layer:first-child::before,
+:root[data-theme="dark"][data-p-amoled="1"] #chatHeaderTitle,
+:root[data-theme="dark"][data-p-amoled="1"] .pc-name,
+:root[data-theme="dark"][data-p-amoled="1"] .chat-card-name,
+:root[data-theme="dark"][data-p-amoled="1"] .chat-message-row:not(.is-mine) .msg-bubble {
+  color: #ffffff !important;
+}
+:root[data-theme="dark"] #settingsDrawer:not(.dp-ctx) .settings-icon:not(.danger),
+:root[data-theme="dark"] .hdr-pop .hdr-pop-item svg,
+:root[data-theme="dark"] #msgMenu .msg-menu-row svg {
+  color: #ffffff !important;
+}
+:root[data-theme="dark"] .chat-card-preview,
+:root[data-theme="dark"] .chat-header-meta span,
+:root[data-theme="dark"] .pm-value,
+:root[data-theme="dark"] .pc-bio,
+:root[data-theme="dark"] .pc-user,
+:root[data-theme="dark"] .pc-meta,
+:root[data-theme="dark"] #paneRooms .ai-companion-card > div > div:last-child {
+  color: rgba(255, 255, 255, 0.64) !important;
+}
+:root[data-theme="dark"] .chat-card-time,
+:root[data-theme="dark"] .msg-sender-name,
+:root[data-theme="dark"] .date-pill,
+:root[data-theme="dark"] .ep-label,
+:root[data-theme="dark"] .pc-f em,
+:root[data-theme="dark"] .amoled-hint {
+  color: rgba(255, 255, 255, 0.5) !important;
+}
+:root[data-theme="dark"] #msgMenu .msg-menu-row.danger { color: #f87171 !important; }
+
+.pane-col.pane-collapsed { height: 0 !important; min-height: 0 !important; overflow: hidden !important; padding: 0 !important; margin: 0 !important; }
+
+@media (max-width: 899px) {
+  :root[data-theme] #botNav#botNav {
+    box-shadow: 0 -1px 6px rgba(15, 23, 42, 0.04), 0 4px 10px rgba(15, 23, 42, 0.06), 0 12px 32px rgba(15, 23, 42, 0.12) !important;
+  }
+  :root[data-theme="dark"] #botNav#botNav {
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35), 0 10px 32px rgba(0, 0, 0, 0.55) !important;
+  }
+}
+
+:root[data-theme] #settingsDrawer#settingsDrawer:not(.dp-ctx) .toggle-switch.on,
+:root[data-theme] #settingsDrawer#settingsDrawer .toggle-switch.on {
+  background: var(--primary-blue) !important;
+}
+
+:root[data-theme="dark"] #settingsDrawer:not(.dp-ctx) #drawerMainView:not([data-page="more"]) > .settings-card:nth-of-type(3),
+:root[data-theme="dark"] #settingsDrawer:not(.dp-ctx) #chatContextActions > .settings-card + .settings-card {
+  border-top: 1px solid rgba(255, 255, 255, 0.16) !important;
+}
+
+.pc-wrap { --pcE: cubic-bezier(0.32, 0.72, 0, 1); --pcD: 0.44s; }
+.pc-wrap .pc-sp { transition: height var(--pcD) var(--pcE) !important; }
+.pc-wrap .pc-av { transition: width var(--pcD) var(--pcE), height var(--pcD) var(--pcE), margin var(--pcD) var(--pcE), opacity 0.3s ease !important; }
+.pc-wrap .pc-bg { transition: opacity var(--pcD) ease !important; }
+.pc-wrap .pc-card .pc-head::before { transition: opacity var(--pcD) ease !important; }
+.pc-wrap .pc-card .pc-scroll { transition: max-height var(--pcD) var(--pcE) !important; }
+@media (max-width: 899px) {
+  .pc-wrap .pc-card { transition: transform 0.42s var(--pcE) !important; will-change: transform; }
+  .pc-wrap.out .pc-card { transition: transform 0.3s cubic-bezier(0.4, 0, 0.6, 1) !important; }
+}
+.pc-wrap .pc-card.pc-drag,
+#appShell .pc-wrap .pc-card.pc-drag { transition: none !important; }
+.pc-wrap .pc-scrim { transition: opacity 0.35s ease; }
+
+:root[data-p-bub="1"] .messages-container .chat-message-row .msg-bubble { display: flow-root; }
+:root[data-p-bub="1"] .messages-container .chat-message-row .msg-bubble > .msg-time {
+  float: right;
+  margin: 6px 0 -3px 10px;
+  padding: 0;
+  line-height: 1.2;
+}
+.pc-wrap.out .pc-pop { display: none !important; }
+.pc-wrap > .pc-pop { z-index: 12; position: absolute; }
+.pc-wrap .pc-card .pc-x { right: auto; left: 12px; width: 36px; height: 36px; }
+.pc-wrap .pc-card .pc-x .pc-i { width: 22px; height: 22px; stroke-width: 2; }

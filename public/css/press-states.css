@@ -1,0 +1,56 @@
+:root { --press-scale: 0.985; }
+.chat-card:active,
+.msg-menu-row:active,
+.fwd-item:active,
+.mention-item:active,
+.brand-badge:active,
+.chat-back-btn:active,
+.inbox-tab:active,
+.composer-btn:active,
+.send-action-btn:active,
+.fab-new-chat:active,
+.profile-pill-btn:active,
+.auth-btn-primary:active,
+.auth-btn-google:active,
+.auth-toggle-link:active,
+.action-btn-circle:active,
+.ai-companion-card:active,
+.msg-avatar:active,
+.chat-card-avatar:active,
+.msg-bubble:active,
+#btnAttachFile:active,
+#btnOpenSettings:active,
+#btnChatSettingsGear:active,
+#btnToggleSearch:active {
+  transform: scale(var(--press-scale)) !important;
+}
+.chat-card,
+.msg-menu-row,
+.fwd-item,
+.mention-item,
+.brand-badge,
+.chat-back-btn,
+.inbox-tab,
+.composer-btn,
+.send-action-btn,
+.fab-new-chat,
+.profile-pill-btn,
+.auth-btn-primary,
+.auth-btn-google,
+.auth-toggle-link,
+.action-btn-circle,
+.ai-companion-card,
+.msg-avatar,
+.chat-card-avatar,
+.msg-bubble,
+#btnAttachFile,
+#btnOpenSettings,
+#btnChatSettingsGear,
+#btnToggleSearch {
+  transition: transform 0.12s ease-out, background-color 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease, filter 0.2s ease, color 0.2s ease;
+}
+.chat-card:active .chat-card-avatar { transform: none !important; }
+
+#deleteAccountModal .del-actions .profile-pill-btn {
+  height: 40px !important; border-radius: 12px; font-size: 14px; font-weight: 500;
+}

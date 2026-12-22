@@ -1,0 +1,68 @@
+html {-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;font-synthesis:none}
+body {font-family:"Roboto",system-ui,-apple-system,"Segoe UI","Helvetica Neue",Arial,sans-serif;font-feature-settings:"kern","liga";letter-spacing:.005em}
+.screen,.device-wrapper {will-change:auto!important;backface-visibility:visible!important}
+.device-wrapper.in-chat #screenChat {transform:none}
+.messages-container .msg-bubble {font-size:15.5px;line-height:1.4;font-weight:400}
+.chat-card-name,.dc-name-t {font-weight:600;letter-spacing:0}
+
+.chat-card.tap-flash,.chat-card.tap-flash .chat-card-name,.chat-card.tap-flash .chat-card-preview,.chat-card.tap-flash .chat-card-time {animation:none!important}
+.chat-card.tap-flash::before {display:none!important}
+
+.swipe-reply-ic {width:30px;height:30px;background:rgba(127,127,127,.22);color:var(--text-main);box-shadow:none;transition:background-color .18s ease,color .18s ease,box-shadow .18s ease}
+.swipe-reply-ic svg {display:none}
+.swipe-reply-ic::before {content:"";width:16px;height:16px;background:currentColor;
+ -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M19 12H5M11 6l-6 6 6 6'/%3E%3C/svg%3E") center/contain no-repeat;
+ mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M19 12H5M11 6l-6 6 6 6'/%3E%3C/svg%3E") center/contain no-repeat}
+:root[data-theme="dark"] .swipe-reply-ic.ready {background:#fff;color:#000;box-shadow:0 2px 10px rgba(255,255,255,.18)}
+:root:not([data-theme="dark"]) .swipe-reply-ic.ready {background:#000;color:#fff;box-shadow:0 2px 10px rgba(0,0,0,.22)}
+.reply-bar {border-left:3px solid var(--text-muted)}
+.reply-bar-body b {color:var(--text-main)}
+
+:root:not([data-p-bub="1"]) {--msg-gap-out:14px}
+:root:not([data-p-bub="1"]) .chat-message-row.dc-row.grp-start .msg-bubble-wrap > .dc-reply {display:flex;align-items:center;gap:6px;white-space:nowrap;overflow:hidden;margin:0 0 3px;font-size:13px;line-height:18px;min-height:18px}
+:root:not([data-p-bub="1"]) .chat-message-row.dc-row .dc-reply .dc-qav {display:inline-flex;align-items:center;justify-content:center;flex:none;margin:0;vertical-align:baseline;line-height:1;font-size:8px}
+:root:not([data-p-bub="1"]) .chat-message-row.dc-row .dc-reply .dc-qn {display:block;flex:none;max-width:45%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin:0}
+:root:not([data-p-bub="1"]) .chat-message-row.dc-row .dc-reply .dc-qt {display:block;flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+#btnToggleSearch,#btnToggleSlide,#btnToggleTheme,#btnOpenSettings,#btnSearchToSlide,#btnSlideToSearch {background:transparent!important;border:0!important;box-shadow:none!important}
+#btnToggleSearch:active,#btnToggleSlide:active,#btnToggleTheme:active,#btnOpenSettings:active {background:transparent!important}
+.app-header {position:relative}
+.app-header .header-actions {position:relative;gap:4px}
+#appHeader .header-actions button.hdr-sel {color:var(--primary-blue)}
+#appHeader .header-actions button {transition:color .25s ease,transform .12s ease-out}
+#btnHdrHome {width:40px;height:40px;border-radius:50%;display:grid;place-items:center;padding:0;color:var(--hdr-ico)}
+#btnHdrHome svg {width:20px;height:20px;stroke-width:1.8}
+#btnSearchToSlide svg {width:22px;height:22px;stroke-width:1.9}
+#appHeader .header-actions > button {width:38px!important;height:38px!important;padding:0}
+#appHeader .header-actions > button > svg,
+#appHeader .header-actions > button .theme-sky,
+#appHeader .header-actions > button .theme-sky > svg {width:22px!important;height:22px!important;stroke-width:1.8!important}
+#appHeader .header-actions > button .hdr-dots {width:22px!important;height:22px!important}
+#appHeader {justify-content:flex-start}
+#appHeader .header-actions {margin-left:auto;margin-right:-4px}
+.hdr-sep {width:1.5px;height:26px;border-radius:2px;background:var(--border-subtle);opacity:.9;margin:0 14px 0 14px;flex:none}
+.hdr-title {display:flex;align-items:center;gap:6px;font-size:20px;font-weight:700;letter-spacing:-.2px;color:var(--text-main);flex:none;user-select:none}
+.hdr-title svg {width:18px;height:18px;stroke:var(--text-muted);stroke-width:2.2;margin-top:2px}
+.app-header > .hdr-sep,.app-header > .hdr-title {transition:opacity .25s ease,visibility 0s}
+.app-header.mode-search > .hdr-sep,.app-header.mode-search > .hdr-title,.app-header.mode-slide > .hdr-sep,.app-header.mode-slide > .hdr-title {opacity:0;visibility:hidden;pointer-events:none}
+#appHeader .header-actions #btnOpenSettings {background:var(--hdr-btn)!important}
+@media (max-width:360px) {.hdr-sep {margin:0 10px}.hdr-title {font-size:18px}}
+#appHeader .header-actions {gap:8px;margin-right:0}
+.hdr-sep {margin:0 12px 0 14px}
+#appHeader .header-actions #btnOpenSettings {background:transparent!important}
+#appHeader .header-actions > button {transition:background-color .22s ease,transform .12s ease-out,color .2s ease}
+#appHeader .header-actions > button:active {background:var(--hdr-btn)!important}
+#appHeader .header-actions > button#btnHdrHome > svg {width:25px!important;height:25px!important;stroke-width:1.75!important}
+#appHeader .header-actions > button#btnToggleSearch > svg {width:21px!important;height:21px!important;stroke-width:1.9!important}
+#appHeader .header-actions > button#btnToggleSlide > svg {width:21px!important;height:21px!important;stroke-width:1.9!important}
+#appHeader .header-actions > button#btnToggleTheme .theme-sky,
+#appHeader .header-actions > button#btnToggleTheme .theme-sky > svg {width:22px!important;height:22px!important}
+#appHeader .header-actions {margin-right:-10px}
+.hdr-ind {display:none!important}
+#appHeader .header-actions button.hdr-sel {color:var(--hdr-ico)!important}
+#btnHdrHome {background:transparent!important;border:0!important;box-shadow:none!important;outline:0}
+#btnHdrHome:active {background:transparent!important}
+#appHeader .header-actions {gap:0;margin-right:-8px}
+#appHeader .header-actions > button {width:38px;height:38px}
+.hdr-ind {position:absolute;left:0;bottom:-9px;width:20px;height:3px;border-radius:3px;background:var(--primary-blue);opacity:0;transform:translateX(0);pointer-events:none;transition:transform .42s cubic-bezier(.22,1,.36,1),opacity .2s ease}
+.hdr-ind.on {opacity:1}

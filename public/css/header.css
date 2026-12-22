@@ -1,0 +1,38 @@
+.hdr-layer #searchBoxWrap { height: 38px; }
+.hdr-layer #searchBoxWrap input { font-size: 14px; }
+.hdr-layer #inboxTabBar {
+  height: 38px; padding: 3px; border-radius: 999px; gap: 0;
+  border: 0; position: relative; overflow: hidden;
+  background: #eaeff6; box-shadow: none;
+}
+.hdr-layer #inboxTabBar .inbox-tab {
+  height: 100%; padding: 0; font-size: 13.5px; font-weight: 500; letter-spacing: 0.01em;
+  color: #7b879b; border-radius: 999px;
+  transition: color 0.3s ease, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.hdr-layer #inboxTabBar .inbox-tab.active { color: #0f172a; font-weight: 600; }
+.hdr-layer #inboxTabBar .inbox-tab-indicator {
+  top: 3px; bottom: 3px; left: 3px; height: auto;
+  width: calc((100% - 6px) / 2); border-radius: 999px;
+  background: #ffffff;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06), 0 0 0 1px rgba(15, 23, 42, 0.04);
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.hdr-layer #inboxTabBar .tab-badge {
+  min-width: 16px; height: 16px; padding: 0 5px; margin: 0;
+  font-size: 10px; line-height: 16px; font-weight: 700; text-align: center;
+  border-radius: 999px; background: var(--primary-blue); color: var(--on-primary);
+}
+:root[data-p-amoled="1"]:not([data-theme="dark"]) .hdr-layer #inboxTabBar { background: #e5e8ee; }
+:root[data-theme="dark"] .hdr-layer #inboxTabBar { background: rgba(124, 146, 186, 0.12); box-shadow: none; }
+:root[data-theme="dark"] .hdr-layer #inboxTabBar .inbox-tab { color: #8e9bb3; }
+:root[data-theme="dark"] .hdr-layer #inboxTabBar .inbox-tab.active { color: #e6ecf8; }
+:root[data-theme="dark"] .hdr-layer #inboxTabBar .inbox-tab-indicator { background: rgba(124, 146, 186, 0.24); box-shadow: none; }
+:root[data-theme="dark"][data-p-amoled="1"] .hdr-layer #inboxTabBar { background: rgba(255, 255, 255, 0.07); }
+:root[data-theme="dark"][data-p-amoled="1"] .hdr-layer #inboxTabBar .inbox-tab { color: #8b8b8b; }
+:root[data-theme="dark"][data-p-amoled="1"] .hdr-layer #inboxTabBar .inbox-tab.active { color: #ffffff; }
+:root[data-theme="dark"][data-p-amoled="1"] .hdr-layer #inboxTabBar .inbox-tab-indicator { background: rgba(255, 255, 255, 0.14); box-shadow: none; }
+.app-header::after { content: none !important; }
+.app-header { border-bottom: 0 !important; box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05), 0 5px 10px -7px rgba(15, 23, 42, 0.10) !important; }
+:root[data-theme="dark"] .app-header { box-shadow: 0 1px 2px rgba(0, 0, 0, 0.22), 0 5px 10px -7px rgba(0, 0, 0, 0.40) !important; }
+:root[data-theme="dark"][data-p-amoled="1"] .app-header { box-shadow: 0 1px 2px rgba(0, 0, 0, 0.5), 0 5px 10px -7px rgba(0, 0, 0, 0.7) !important; }

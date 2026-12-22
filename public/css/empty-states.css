@@ -1,0 +1,52 @@
+:root:not([data-theme="dark"]) #homeEmptyState .hc-add,
+:root:not([data-theme="dark"]) #roomGroups .gx-empty .gx-empty-create,
+:root:not([data-theme="dark"]) .gx-go,
+:root:not([data-theme="dark"]) .pc-save,
+:root:not([data-theme="dark"]) .gx-btn:not(.ghost),
+:root:not([data-theme="dark"]) .gx-mr button {
+  background:#111!important; color:#fff!important; border-color:#111!important;
+  box-shadow:0 3px 10px rgba(0,0,0,.16)!important;
+}
+:root[data-theme="dark"] #homeEmptyState .hc-add,
+:root[data-theme="dark"] #roomGroups .gx-empty .gx-empty-create,
+:root[data-theme="dark"] .gx-go,
+:root[data-theme="dark"] .pc-save,
+:root[data-theme="dark"] .gx-btn:not(.ghost),
+:root[data-theme="dark"] .gx-mr button {
+  background:#fff!important; color:#111!important; border-color:#fff!important;
+  box-shadow:0 3px 12px rgba(255,255,255,.12)!important;
+}
+:root[data-theme="dark"] #homeEmptyState .hc-add svg,
+:root:not([data-theme="dark"]) #homeEmptyState .hc-add svg {stroke:currentColor!important}
+
+:root:root:root:root{
+  --primary-blue:#0d0d0d; --primary-blue-hover:#2b2b2b; --primary-blue-light:#efefef;
+  --border-focus:#8a8a8a; --nav-active:#0d0d0d;
+  --bubble-outgoing:#0d0d0d; --bubble-outgoing-text:#ffffff;
+  --on-primary:#ffffff; --accent-rgb:13,13,13;
+  --glow-blue:0 1px 3px rgba(0,0,0,.14),0 6px 18px -6px rgba(0,0,0,.24),0 12px 28px -12px rgba(0,0,0,.16);
+}
+:root:root:root[data-theme="dark"]{
+  --primary-blue:#ffffff; --primary-blue-hover:#e4e4e4; --primary-blue-light:#1c1c1c;
+  --border-focus:#8a8a8a; --nav-active:#ffffff;
+  --bubble-outgoing:#3a3a3a; --bubble-outgoing-text:#ffffff;
+  --on-primary:#0d0d0d; --accent-rgb:255,255,255;
+  --glow-blue:0 1px 3px rgba(0,0,0,.4),0 6px 18px -6px rgba(0,0,0,.5);
+}
+:root:root #settingsDrawer:not(.dp-ctx) .toggle-switch.on::after,
+:root:root .toggle-switch.on::after{background:var(--on-primary)!important}
+:root:root #bootSplash i{border-color:rgba(var(--accent-rgb),.18)!important;border-top-color:var(--primary-blue)!important}
+::highlight(yk-sel){background-color:rgba(128,128,128,.35)}
+
+:root:root .pc-wrap .pc-sheet .pc-smore{position:absolute!important;top:38px!important;left:14px!important;width:28px!important;height:28px!important;min-height:0!important;padding:0!important;background:none!important;border:0!important;display:grid!important;place-items:center;color:var(--et,var(--text-main))!important;z-index:7;-webkit-tap-highlight-color:transparent}
+:root:root .pc-wrap .pc-sheet .pc-smore svg{width:24px!important;height:24px!important;fill:currentColor!important;stroke:none!important}
+:root:root .pc-wrap .pc-sheet .pc-smenu{position:absolute!important;top:72px!important;left:14px!important;z-index:8;min-width:196px;padding:6px!important;border-radius:18px!important;background:var(--eb,var(--card-bg))!important;border:0!important;box-shadow:0 10px 30px rgba(0,0,0,.18),0 2px 8px rgba(0,0,0,.08)!important;display:flex!important;flex-direction:column;gap:2px;
+  opacity:0;visibility:hidden;pointer-events:none;transform:scale(.9) translateY(-6px);transform-origin:0 0;transition:opacity .16s ease,transform .22s cubic-bezier(.22,1,.36,1),visibility 0s linear .22s}
+:root:root .pc-wrap .pc-sheet .pc-smenu.open{opacity:1;visibility:visible;pointer-events:auto;transform:none;transition:opacity .16s ease,transform .26s cubic-bezier(.22,1,.36,1),visibility 0s}
+:root:root .pc-wrap .pc-sheet .pc-smenu button{display:flex!important;align-items:center!important;gap:12px!important;width:100%!important;min-height:42px!important;padding:0 14px!important;margin:0!important;background:none!important;border:0!important;border-radius:12px!important;font-size:14.5px!important;font-weight:500!important;text-align:left;color:var(--et,var(--text-main))!important;box-shadow:none!important}
+:root:root .pc-wrap .pc-sheet .pc-smenu button svg{width:19px!important;height:19px!important;flex:none}
+:root:root .pc-wrap .pc-sheet .pc-smenu button.red{color:var(--ed,#dc2626)!important}
+:root:root .pc-wrap .pc-sheet .pc-smenu button:active{background:var(--ec,var(--surface-subtle))!important}
+:root:root[data-theme="dark"] .pc-wrap .pc-sheet .pc-smenu{background:#252525!important;box-shadow:0 12px 32px rgba(0,0,0,.65),0 2px 8px rgba(0,0,0,.4)!important}
+:root:root[data-theme="dark"] .pc-wrap .pc-sheet .pc-smenu button:active{background:rgba(255,255,255,.08)!important}
+#rowPrefAmoled{display:none!important}
