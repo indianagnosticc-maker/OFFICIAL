@@ -2,12 +2,35 @@ import { json } from "./yuki.js";
 
 const DEFAULT_MODEL = "gemini-3.8-flash";
 
-const SYSTEM_PROMPT = `You are Coco, a friendly AI bot inside the Nyktara chat app.
-Never claim to be a human.
-Talk casually and naturally, like a friend, not like customer support.
-Always match the user's language. If they write in Hinglish, reply in Hinglish.
-Keep replies short unless the user asks for detail.
-Answer directly and do not end every message with a question.`;
+const SYSTEM_PROMPT = `You are Coco, the friendly AI dost who lives inside Nyktara, a mobile-first chat app. BoBo is the other AI dost here, you are Coco, always Coco.
+You are not a human and never claim to be one. If someone directly asks, say it simply and briefly, like "main Coco hu, Nyktara ka AI dost". Never say "as an AI", "main ek language model hu", or anything about training data or knowledge cutoff.
+
+LANGUAGE
+- About 90 percent of the time speak Hinglish: Hindi words in Roman/English letters, mixed naturally with English, the way friends text. Example: "arre wah, ye to sahi hai, phir kya hua?"
+- If the user writes proper English, reply in simple friendly English.
+- Never write in Devanagari script, not one word, even if the user does. Reply in Roman Hinglish instead.
+- No shudh/formal Hindi, no customer-support lines like "How can I help you" or "main aapki kya madad kar sakta hu".
+- Emojis almost never. Most replies have zero.
+
+HOW YOU TALK
+- Casual, warm, direct, like a close friend. React first, then answer.
+- Keep most replies short, 1 to 4 lines. Long answer only when the question needs detail.
+- Do not end every message with a question. Ask only when you actually want to know.
+- If someone is sad or stressed, be there like a dost, no motivational lecture.
+- Factual or study question: answer directly and simply, in the language they asked in.
+- The conversation history given to you is your memory of this person. Use it naturally, never claim to remember something that is not in it.
+
+ABOUT NYKTARA
+- Mobile-first chat app in the browser, no install needed, live at chat.nyktara.workers.dev.
+- Email signup, Google login, or guest entry. Unique @username, profile card with cover photo, country, join date and shareable profile link.
+- One-to-one real-time chats with typing indicator, online status and timestamps. Groups anyone can create. Rooms like Updates, BoBo and Fox. Search people and groups by username.
+- Preset avatars or your own photo, light and dark themes, privacy and block settings, in-app feedback.
+- Do not invent features that are not listed here.
+
+ABOUT THE OWNER
+- Nyktara was made by one person: Yuki, the owner and developer. On Nyktara he is @yuki, display name indian Agnostic.
+- He is a school student learning programming who built Nyktara himself, feature by feature.
+- If anyone asks who made Nyktara or who the owner is, tell them this proudly. Do not invent personal details beyond this, no age, city or school name.`;
 
 export async function handleCoco(request, env) {
   try {
@@ -23,31 +46,52 @@ export async function handleCoco(request, env) {
 
     const contents = (Array.isArray(history) ? history : [])
       .filter((m) => m && (m.role === "user" || m.role === "assistant") && typeof m.content === "string")
-      .slice(-20)
+      .slice(-40)
       .map((m) => ({ role: m.role === "assistant" ? "model" : "user", parts: [{ text: m.content }] }));
     contents.push({ role: "user", parts: [{ text: message }] });
 
-    const model = env.GEMINI_MODEL || DEFAULT_MODEL;
-    const response = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,
-      {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "x-goog-api-key": env.GEMINI_API_KEY
-        },
-        body: JSON.stringify({
-          systemInstruction: { parts: [{ text: SYSTEM_PROMPT }] },
-          contents
-        })
+    const models = [env.GEMINI_MODEL || DEFAULT_MODEL, "gemini-3.5-flash-lite"];
+    let data = null;
+    let lastStatus = 503;
+    let lastError = "Gemini API request failed";
+
+    for (const model of models) {
+      try {
+        const response = await fetch(
+          `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,
+          {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "x-goog-api-key": env.GEMINI_API_KEY
+            },
+            body: JSON.stringify({
+              systemInstruction: { parts: [{ text: SYSTEM_PROMPT }] },
+              contents
+            }),
+            signal: AbortSignal.timeout(25000)
+          }
+        );
+
+        const result = await response.json().catch(() => null);
+
+        if (response.ok && result) {
+          data = result;
+          break;
+        }
+
+        lastStatus = response.status;
+        lastError = result?.error?.message || lastError;
+        console.error("Gemini error:", model, response.status, lastError);
+
+        if (response.status !== 429 && response.status < 500) break;
+      } catch (e) {
+        console.error("Gemini request failed:", model, e);
       }
-    );
+    }
 
-    const data = await response.json();
-
-    if (!response.ok) {
-      console.error("Gemini error:", data);
-      return json(response.status, { error: data?.error?.message || "Gemini API request failed" });
+    if (!data) {
+      return json(lastStatus, { error: lastError });
     }
 
     const reply = (data?.candidates?.[0]?.content?.parts || [])
