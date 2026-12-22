@@ -1255,6 +1255,17 @@ function renderMessagesNow(chatId, items) {
     const timeStr = formatClock(msg.at);
     const sig = (msg.text || '') + '|' + (msg.edited ? 1 : 0) + (msg.deleted ? 1 : 0) + (msg.forwarded ? 1 : 0) + (msg.replyTo ? msg.replyTo.id : '');
     let row = renderedRows.get(id);
+    if (!row && msg.by === currentUser?.uid) {
+      for (const [_pid, _pel] of renderedRows) {
+        if (String(_pid).startsWith('local_pending_') && _pel.__sig === sig) {
+          renderedRows.delete(_pid);
+          _pel.dataset.id = id;
+          renderedRows.set(id, _pel);
+          row = _pel;
+          break;
+        }
+      }
+    }
     if (!row) {
       row = buildMessageRow(id, msg);
       row.__sig = sig; row.__time = timeStr;
@@ -2152,6 +2163,13 @@ async function handleSendMessage() {
   const cId = activeChatId;
   const peer = activePeer;
 
+  if (!LOCAL_MODE) {
+    const _pid = 'local_pending_' + Date.now();
+    const _items = [...(msgCache.get(cId) || []), { id: _pid, msg: { text, by: currentUser.uid, at: new Date(), seen: false, ...(replyRef ? { replyTo: replyRef } : {}) } }];
+    msgCache.set(cId, _items);
+    renderMessages(cId, _items);
+  }
+
   if (LOCAL_MODE && peer.isYuki) {
     yukiLocalAdd(cId, text, currentUser.uid, replyRef ? { replyTo: replyRef } : {});
     refreshYukiLocal(cId);
@@ -2877,7 +2895,7 @@ window.__nyChatJump = (function(){
     const view = box.getBoundingClientRect();
     [...box.children].filter(el => { const r = el.getBoundingClientRect(); return r.height && r.bottom > view.top - d && r.top < view.bottom; })
       .forEach(el => el.animate([{ translate: '0 ' + d + 'px' }, { translate: '0 0' }],
-        { duration: 420, easing: 'cubic-bezier(.33,.66,.2,1)', composite: 'add' }));
+        { duration: 300, easing: 'cubic-bezier(.22,1,.36,1)', composite: 'add' }));
   }
   function scrollToBottom(smooth = true){
     if (!box) return;
