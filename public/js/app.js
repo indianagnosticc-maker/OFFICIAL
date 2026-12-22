@@ -2183,6 +2183,18 @@ async function handleSendMessage() {
       setTimeout(async () => {
         let reply = '...';
         try {
+          if (!yukiHistory.length) {
+            try {
+              const __snap = await getDocs(query(collection(db, 'chats', cId, 'messages'), orderBy('at', 'desc'), limit(41)));
+              yukiHistory = __snap.docs.reverse()
+                .map(d => d.data())
+                .filter(m => m && typeof m.text === 'string' && m.text)
+                .map(m => ({ role: m.by === YUKI_BOT_UID ? 'assistant' : 'user', content: m.text }));
+              const __last = yukiHistory[yukiHistory.length - 1];
+              if (__last && __last.role === 'user' && __last.content === text) yukiHistory.pop();
+              yukiHistory = yukiHistory.slice(-40);
+            } catch (e) { console.warn('BoBo history load failed', e); }
+          }
           let __tk = ''; try { __tk = await auth.currentUser.getIdToken(); } catch (e) { console.warn(e); }
           const res = await fetch(YUKI_API_URL, {
             method: 'POST',
@@ -2206,7 +2218,7 @@ async function handleSendMessage() {
         }
 
         yukiHistory.push({ role: 'user', content: text }, { role: 'assistant', content: reply });
-        yukiHistory = yukiHistory.slice(-20);
+        yukiHistory = yukiHistory.slice(-40);
 
         window.yukiPop && window.yukiPop.push({
           chatId: cId, name: 'BoBo', photo: window.YUKI_PFP || '', text: reply, open: openYukiBotChat
