@@ -2894,7 +2894,7 @@ window.__nyChatJump = (function(){
     const view = box.getBoundingClientRect();
     [...box.children].filter(el => { const r = el.getBoundingClientRect(); return r.height && r.bottom > view.top - d && r.top < view.bottom; })
       .forEach(el => el.animate([{ translate: '0 ' + d + 'px' }, { translate: '0 0' }],
-        { duration: 380, easing: 'cubic-bezier(.3,.65,.45,1)', composite: 'add' }));
+        { duration: 380, easing: 'cubic-bezier(.3,.65,.45,1)', composite: 'add', fill: 'backwards' }));
   }
   function scrollToBottom(smooth = true){
     if (!box) return;

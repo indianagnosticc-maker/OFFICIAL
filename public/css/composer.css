@@ -208,3 +208,18 @@
 :root[data-theme="dark"] #btnToggleTheme .tg-stars .s1 { transition-delay: 0.45s !important; }
 :root[data-theme="dark"] #btnToggleTheme .tg-stars .s2 { transition-delay: 0.58s !important; }
 :root[data-theme="dark"] #btnToggleTheme .tg-stars .s3 { transition-delay: 0.7s !important; }
+
+/* Floating composer: no white bar behind the text box */
+#screenChat > .composer-dock {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+#screenChat > .messages-container {
+  padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px));
+  scroll-padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px));
+}
