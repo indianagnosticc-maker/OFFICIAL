@@ -1,4 +1,5 @@
 import { handleYuki, json } from "./yuki.js";
+import { handleCoco } from "./coco.js";
 
 export default {
   async fetch(request, env) {
@@ -10,6 +11,13 @@ export default {
         return json(405, { error: "Method not allowed" });
       }
       return handleYuki(request, env);
+    }
+
+    if (p === "/api/coco") {
+      if (request.method !== "POST") {
+        return json(405, { error: "Method not allowed" });
+      }
+      return handleCoco(request, env);
     }
 
     if (p === "/login.html") {

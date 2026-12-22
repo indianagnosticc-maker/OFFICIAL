@@ -78,6 +78,24 @@ const $ = id => document.getElementById(id);
 const appShell = $('appShell');
 const msgsBox = $('messagesContainer');
 const YUKI_BOT_UID = '__yuki_ai__';
+const COCO_BOT_UID = '__coco_ai__';
+const COCO_DEFAULT_PFP = '/coco.svg';
+const isCocoPhoto = v => typeof v === 'string' && /^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(v);
+let cocoPfp = COCO_DEFAULT_PFP;
+function setCocoPfp(value) {
+  const next = isCocoPhoto(value) ? value : COCO_DEFAULT_PFP;
+  if (next === cocoPfp) return;
+  const old = cocoPfp;
+  cocoPfp = next;
+  document.querySelectorAll('img').forEach(im => { if (im.getAttribute('src') === old) im.src = next; });
+  try { localStorage.setItem('yk_coco_pfp', next); } catch (e) { console.warn(e); }
+}
+try { setCocoPfp(localStorage.getItem('yk_coco_pfp')); } catch (e) { console.warn(e); }
+const BOTS = {
+  [YUKI_BOT_UID]: { name: 'BoBo', username: 'yuki_ai', api: () => YUKI_API_URL, pfp: () => window.YUKI_PFP || '', open: () => openYukiBotChat() },
+  [COCO_BOT_UID]: { name: 'Coco', username: 'coco_ai', api: () => '/api/coco', pfp: () => cocoPfp, open: () => openCocoBotChat() }
+};
+const isBot = uid => Object.prototype.hasOwnProperty.call(BOTS, uid);
 const UPDATES_UID = '__updates__';
 const UPDATES_CHAT_ID = 'updates_channel';
 const UPDATES_PFP = 'data:image/jpeg;base64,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';
@@ -146,7 +164,7 @@ const scheduleRenderDirects = () => {
   rdRaf = requestAnimationFrame(() => { rdRaf = 0; renderDirectsList(); });
 };
 function watchProfile(uid) {
-  if (!uid || uid === YUKI_BOT_UID || profileUnsubs.has(uid)) return;
+  if (!uid || isBot(uid) || profileUnsubs.has(uid)) return;
   const unsub = onSnapshot(doc(db, 'users', uid), snap => {
     if (!snap.exists()) return;
     const p = cacheProfile(uid, snap.data());
@@ -225,7 +243,7 @@ let isSignUpMode = false;
 let searchDebounce = null;
 let typingTimeout = null;
 let lastTypingTime = 0;
-let yukiHistory = [];
+const botHistory = {};
 const YUKI_API_URL = window.YUKI_API_URL || '/api/yuki';
 const LOCAL_REPLIES = [
   "Hey there! How's your day going?",
@@ -547,6 +565,7 @@ function initRosterListener() {
   if (window.__yUpdUnsub) window.__yUpdUnsub();
   window.__yUpdUnsub = onSnapshot(doc(db, 'chats', UPDATES_CHAT_ID), snap => {
     const d = snap.data() || {};
+    if (snap.exists() && !snap.metadata?.fromCache) setCocoPfp(d.cocoPhoto);
     const ms = d.lastMsgAt && d.lastMsgAt.toMillis ? d.lastMsgAt.toMillis() : 0;
     window.yukiPop && window.yukiPop.feed(d.lastMsgBy === currentUser?.uid, {
       chatId: UPDATES_CHAT_ID, name: 'Updates', photo: UPDATES_PFP, text: d.lastMsg || '', ms,
@@ -579,7 +598,7 @@ function initRosterListener() {
       const data = d.data({ serverTimestamps: 'estimate' }) || {};
       if (data.isGroup) return;
       const other = (Array.isArray(data.users) ? data.users : []).find(u => u !== currentUser.uid);
-      if (!other || other === YUKI_BOT_UID || delList.includes(other)) return;
+      if (!other || isBot(other) || delList.includes(other)) return;
       list.push({ chatId: d.id, data, otherUid: other });
     });
 
@@ -934,7 +953,7 @@ function openChatView(peerUid, profile = null) {
     username: profile.username || 'operator',
     display: profile.display || profile.username || 'Operator',
     photoURL: profile.photoURL || '',
-    isYuki: peerUid === YUKI_BOT_UID
+    isYuki: isBot(peerUid)
   };
 
   activeChatId = getChatId(currentUser ? currentUser.uid : 'anon', peerUid);
@@ -942,8 +961,8 @@ function openChatView(peerUid, profile = null) {
   $('chatHeaderTitle').textContent = activePeer.display;
   $('chatHeaderSubtitle').textContent = activePeer.isYuki ? 'AI Companion' : `@${activePeer.username}`;
 
-  if (activePeer.isYuki && window.YUKI_PFP) {
-    $('chatHeaderAvatar').innerHTML = `<img class="yuki-pfp-img" src="${window.YUKI_PFP}" alt="Nyktara">`;
+  if (activePeer.isYuki && BOTS[peerUid].pfp()) {
+    $('chatHeaderAvatar').innerHTML = `<img class="yuki-pfp-img" src="${BOTS[peerUid].pfp()}" alt="${BOTS[peerUid].name}">`;
     $('chatHeaderAvatar').style.background = '#f6efe6';
   } else if (activePeer.photoURL) {
     $('chatHeaderAvatar').innerHTML = `<img src="${esc(pfpSrc(activePeer.photoURL))}" data-pfp-key="${esc(activePeer.uid)}" alt="Avatar" ${PFP_ERR}>`;
@@ -999,6 +1018,14 @@ function openYukiBotChat() {
   openChatView(YUKI_BOT_UID, {
     username: 'yuki_ai',
     display: 'BoBo',
+    isYuki: true
+  });
+}
+
+function openCocoBotChat() {
+  openChatView(COCO_BOT_UID, {
+    username: 'coco_ai',
+    display: 'Coco',
     isYuki: true
   });
 }
@@ -1094,8 +1121,8 @@ function dcReplyHtml(msg) {
   const mine = !!(currentUser && by === currentUser.uid);
   const p = mine ? currentProfile : ((by && profileCache.get(by)) || (activePeer?.uid === by ? activePeer : { uid: by, username: senderLabel(by) }));
   const nm = mine ? ((currentProfile && (currentProfile.display || currentProfile.username)) || 'You') : ((p && (p.display || p.username)) || (activePeer && activePeer.display) || senderLabel(by));
-  const y = !mine && !!(activePeer && activePeer.isYuki && window.YUKI_PFP);
-  const av = y ? `<img class="yuki-pfp-img" src="${window.YUKI_PFP}" alt="">` : avatarInner(p, nm);
+  const y = !mine && !!(activePeer && activePeer.isYuki && BOTS[activePeer.uid].pfp());
+  const av = y ? `<img class="yuki-pfp-img" src="${BOTS[activePeer.uid].pfp()}" alt="">` : avatarInner(p, nm);
   const bg = y ? '#f6efe6' : getAvColor((p && p.username) || nm);
   return `<span class="dc-conn" aria-hidden="true"></span><div class="msg-quote dc-reply" data-reply-id="${esc(msg.replyTo.id)}"><span class="dc-qav" style="background:${bg}">${av}</span><span class="dc-qcontent"><b class="dc-qn">${esc(nm)}</b> <span class="dc-qt">${esc(replyFullText(msg.replyTo))}</span></span></div>`;
 }
@@ -1127,8 +1154,8 @@ function buildMessageRow(id, msg) {
   const timeStr = formatClock(msg.at);
 
   const hdrPeer = isMine ? currentProfile : (_gp || activePeer || { uid: msg.by });
-  const hdrYuki = !isMine && !!(activePeer && activePeer.isYuki && window.YUKI_PFP);
-  const hdrAv = hdrYuki ? `<img class="yuki-pfp-img" src="${window.YUKI_PFP}" alt="Nyktara">` : avatarInner(hdrPeer, senderName);
+  const hdrYuki = !isMine && !!(activePeer && activePeer.isYuki && BOTS[activePeer.uid].pfp());
+  const hdrAv = hdrYuki ? `<img class="yuki-pfp-img" src="${BOTS[activePeer.uid].pfp()}" alt="${BOTS[activePeer.uid].name}">` : avatarInner(hdrPeer, senderName);
   const hdrBg = hdrYuki ? '#f6efe6' : getAvColor((hdrPeer && hdrPeer.username) || senderName);
 
   const row = document.createElement('div');
@@ -1173,7 +1200,7 @@ function renderMessagesNow(chatId, items) {
       hint = document.createElement('p');
       hint.id = 'emptyMsgHint';
       hint.style.cssText = 'text-align:center;color:var(--text-muted);padding:30px 10px;font-size:13.5px';
-      hint.textContent = activePeer?.isChannel ? 'No updates yet.' : activePeer?.isYuki ? 'Say hello to BoBo.' : 'No messages yet. Send the first message below.';
+      hint.textContent = activePeer?.isChannel ? 'No updates yet.' : activePeer?.isYuki ? `Say hello to ${activePeer.display}.` : 'No messages yet. Send the first message below.';
       typing.before(hint);
     }
     return;
@@ -1414,7 +1441,7 @@ function yukiMergeLocal(chatId, items) {
   if (!activePeer || !activePeer.isYuki) return items;
   const local = yukiLocalLoad(chatId);
   if (!local.length) return items;
-  const have = new Set(items.filter(i => i.msg && i.msg.by === YUKI_BOT_UID).map(i => i.msg.text));
+  const have = new Set(items.filter(i => i.msg && i.msg.by === activePeer.uid).map(i => i.msg.text));
   const extra = local.filter(l => !have.has(l.text)).map(l => ({ id: l.id, msg: { ...l, seen: true } }));
   if (!extra.length) return items;
   const ms = i => { const d = toDate(i.msg.at); return d ? d.getTime() : Date.now(); };
@@ -1484,7 +1511,7 @@ const canEdit = msg => {
 };
 function senderLabel(by) {
   if (currentUser && by === currentUser.uid) return 'You';
-  if (by === YUKI_BOT_UID) return 'BoBo';
+  if (isBot(by)) return BOTS[by].name;
   if (activePeer && activePeer.isGroup) { const p = profileCache.get(by); return (p && (p.display || p.username)) || 'Member'; }
   return (activePeer && activePeer.display) || 'Operator';
 }
@@ -1519,7 +1546,7 @@ function saveHidden(c, set) {
 }
 
 function seedYukiMessages(chatId) {
-  if (!currentUser) return;
+  if (!currentUser || activePeer?.uid === COCO_BOT_UID) return;
   const flag = 'yukiSeeded:' + chatId;
   try { if (localStorage.getItem(flag)) return; } catch (e) { return; }
   const now = Date.now();
@@ -2043,8 +2070,8 @@ async function handleSendMessage() {
       if (currentUser) return;
       const text = "Hey there! Please sign in to chat with me. Once you're signed in, we can talk all you like.";
       window.yukiActive = () => (appShell.classList.contains('in-chat') && !document.hidden) ? activeChatId : null;
-      if (activePeer?.isYuki && appShell.classList.contains('in-chat')) add('bobo-' + Date.now(), { by: 'bobo', text, at: new Date() });
-      if (!(activePeer?.isYuki && appShell.classList.contains('in-chat'))) window.yukiPop && window.yukiPop.push({ chatId: activeChatId || 'bobo', name: 'BoBo', photo: window.YUKI_PFP || '', text, open: openYukiBotChat });
+      if (activePeer?.isYuki && appShell.classList.contains('in-chat')) add('bobo-' + Date.now(), { by: activePeer.uid, text, at: new Date() });
+      if (!(activePeer?.isYuki && appShell.classList.contains('in-chat'))) window.yukiPop && window.yukiPop.push({ chatId: activeChatId || 'bobo', name: activePeer?.display || 'BoBo', photo: BOTS[activePeer?.uid]?.pfp() || '', text, open: BOTS[activePeer?.uid]?.open || openYukiBotChat });
     }, 700);
     return;
   }
@@ -2109,7 +2136,7 @@ async function handleSendMessage() {
     return;
   }
 
-  if (activePeer.uid !== YUKI_BOT_UID && (currentProfile?.blockedUids || []).includes(activePeer.uid)) {
+  if (!isBot(activePeer.uid) && (currentProfile?.blockedUids || []).includes(activePeer.uid)) {
     showToast('Unblock this user before sending messages');
     return;
   }
@@ -2129,7 +2156,7 @@ async function handleSendMessage() {
     yukiLocalAdd(cId, text, currentUser.uid, replyRef ? { replyTo: replyRef } : {});
     refreshYukiLocal(cId);
     setTimeout(() => {
-      yukiLocalAdd(cId, nextLocalReply());
+      yukiLocalAdd(cId, nextLocalReply(), peer.uid);
       refreshYukiLocal(cId);
     }, 650);
     return;
@@ -2183,23 +2210,23 @@ async function handleSendMessage() {
       setTimeout(async () => {
         let reply = '...';
         try {
-          if (!yukiHistory.length) {
+          if (!(botHistory[peer.uid] || []).length) {
             try {
               const __snap = await getDocs(query(collection(db, 'chats', cId, 'messages'), orderBy('at', 'desc'), limit(41)));
-              yukiHistory = __snap.docs.reverse()
+              botHistory[peer.uid] = __snap.docs.reverse()
                 .map(d => d.data())
                 .filter(m => m && typeof m.text === 'string' && m.text)
-                .map(m => ({ role: m.by === YUKI_BOT_UID ? 'assistant' : 'user', content: m.text }));
-              const __last = yukiHistory[yukiHistory.length - 1];
-              if (__last && __last.role === 'user' && __last.content === text) yukiHistory.pop();
-              yukiHistory = yukiHistory.slice(-40);
-            } catch (e) { console.warn('BoBo history load failed', e); }
+                .map(m => ({ role: isBot(m.by) ? 'assistant' : 'user', content: m.text }));
+              const __last = botHistory[peer.uid][botHistory[peer.uid].length - 1];
+              if (__last && __last.role === 'user' && __last.content === text) botHistory[peer.uid].pop();
+              botHistory[peer.uid] = botHistory[peer.uid].slice(-40);
+            } catch (e) { console.warn('Bot history load failed', e); }
           }
           let __tk = ''; try { __tk = await auth.currentUser.getIdToken(); } catch (e) { console.warn(e); }
-          const res = await fetch(YUKI_API_URL, {
+          const res = await fetch(BOTS[peer.uid].api(), {
             method: 'POST',
             headers: Object.assign({ 'Content-Type': 'application/json' }, __tk ? { Authorization: 'Bearer ' + __tk } : {}),
-            body: JSON.stringify({ message: text, history: yukiHistory })
+            body: JSON.stringify({ message: text, history: botHistory[peer.uid] || [] })
           });
           if (res.ok) {
             const data = await res.json();
@@ -2210,24 +2237,23 @@ async function handleSendMessage() {
             if (typeof reply !== 'string') reply = JSON.stringify(reply);
           } else {
             console.warn('Yuki API HTTP', res.status);
-            reply = "Could not connect to BoBo (server error " + res.status + "). Please try again later.";
+            reply = "Could not connect to " + BOTS[peer.uid].name + " (server error " + res.status + "). Please try again later.";
           }
         } catch(e) {
           console.warn('Yuki API call failed:', e);
-          reply = "Could not connect to BoBo. Check your internet connection or API URL and try again.";
+          reply = "Could not connect to " + BOTS[peer.uid].name + ". Check your internet connection or API URL and try again.";
         }
 
-        yukiHistory.push({ role: 'user', content: text }, { role: 'assistant', content: reply });
-        yukiHistory = yukiHistory.slice(-40);
+        botHistory[peer.uid] = [...(botHistory[peer.uid] || []), { role: 'user', content: text }, { role: 'assistant', content: reply }].slice(-40);
 
         window.yukiPop && window.yukiPop.push({
-          chatId: cId, name: 'BoBo', photo: window.YUKI_PFP || '', text: reply, open: openYukiBotChat
+          chatId: cId, name: BOTS[peer.uid].name, photo: BOTS[peer.uid].pfp(), text: reply, open: BOTS[peer.uid].open
         });
 
         try {
           await addDoc(collection(db, 'chats', cId, 'messages'), {
             text: reply,
-            by: YUKI_BOT_UID,
+            by: peer.uid,
             at: serverTimestamp(),
             seen: true
           });
@@ -2235,12 +2261,12 @@ async function handleSendMessage() {
           await setDoc(doc(db, 'chats', cId), {
             lastMsg: reply.slice(0, 80),
             lastMsgAt: serverTimestamp(),
-            lastMsgBy: YUKI_BOT_UID,
+            lastMsgBy: peer.uid,
             touchAt: serverTimestamp()
           }, { merge: true });
         } catch(e) {
           console.error('Yuki reply save error:', e);
-          yukiLocalAdd(cId, reply);
+          yukiLocalAdd(cId, reply, peer.uid);
           if (activeChatId === cId) {
             const base = (msgCache.get(cId) || []).filter(i => !String(i.id).startsWith('local_'));
             msgCache.set(cId, yukiMergeLocal(cId, base));
@@ -2681,7 +2707,7 @@ function renderBlockedAccounts() {
 }
 
 async function toggleBlockUser(targetUid, shouldBlock) {
-  if (!targetUid || !currentUser || targetUid === YUKI_BOT_UID) return;
+  if (!targetUid || !currentUser || isBot(targetUid)) return;
   const setIds = new Set(currentProfile?.blockedUids || []);
   shouldBlock ? setIds.add(targetUid) : setIds.delete(targetUid);
   const blockedUids = [...setIds];
@@ -2752,6 +2778,47 @@ $('btnChatBack')?.addEventListener('click', () => {
 });
 
 $('btnOpenYukiRoom')?.addEventListener('click', openYukiBotChat);
+$('btnOpenCocoRoom')?.addEventListener('click', openCocoBotChat);
+
+(function(){
+  const file = document.createElement('input');
+  file.type = 'file';
+  file.accept = 'image/*';
+  file.id = 'fileCocoPhoto';
+  file.hidden = true;
+  document.body.appendChild(file);
+
+  const squarePhoto = f => new Promise((res, rej) => {
+    const img = new Image(), url = URL.createObjectURL(f);
+    img.onload = () => {
+      const side = Math.min(img.width, img.height), c = document.createElement('canvas');
+      c.width = c.height = 256;
+      const x = c.getContext('2d');
+      x.fillStyle = '#fff'; x.fillRect(0, 0, 256, 256);
+      x.drawImage(img, (img.width - side) / 2, (img.height - side) / 2, side, side, 0, 0, 256, 256);
+      URL.revokeObjectURL(url);
+      res(c.toDataURL('image/jpeg', .85));
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); rej(new Error('bad image')); };
+    img.src = url;
+  });
+
+  $('chatHeaderAvatar')?.addEventListener('click', () => {
+    if (activePeer?.uid === COCO_BOT_UID && isUpdatesAdmin()) file.click();
+  });
+
+  file.onchange = async () => {
+    const f = file.files[0]; file.value = '';
+    if (!f || !isUpdatesAdmin()) return;
+    try {
+      showToast('Uploading photo...');
+      const data = await squarePhoto(f);
+      await setDoc(doc(db, 'chats', UPDATES_CHAT_ID), { cocoPhoto: data }, { merge: true });
+      setCocoPfp(data);
+      showToast('Coco photo updated');
+    } catch (e) { console.warn('Coco photo update failed:', e); showToast('Photo upload failed'); }
+  };
+})();
 $('btnOpenUpdatesRoom')?.addEventListener('click', () => openChatView(UPDATES_UID));
 
 window.__nyChatJump = (function(){
@@ -2956,7 +3023,7 @@ window.__nyChatJump = (function(){
 (function(){
   const online = p => (p.lastSeen?.toMillis?.() || 0) > Date.now() - 5 * 60000;
   window.__yProfile = async uid => {
-    if (!uid || uid === UPDATES_UID || uid === YUKI_BOT_UID) return;
+    if (!uid || uid === UPDATES_UID || isBot(uid)) return;
     if (uid === currentUser?.uid) { try { return myPage(); } catch (e) { console.error(e); showToast('Could not open profile'); return; } }
     let p = profileCache.get(uid) || {};
     if (!p.display && !p.username) { try { const x = await getDoc(doc(db, 'users', uid)); if (x.exists()) { p = cacheProfile(uid, x.data()); } } catch (e) { console.error(e); } }
@@ -3062,7 +3129,7 @@ window.__nyChatJump = (function(){
     if (!t) return;
     const uid = t.dataset.pf || (t.matches('.msg-avatar') ? t.closest('.chat-message-row')?.dataset.by
       : t.id === 'chatHeaderAvatar' ? (activePeer ? activePeer.uid : '') : t.closest('.chat-card').dataset.uid);
-    if (!uid || uid === UPDATES_UID || uid === YUKI_BOT_UID) return;
+    if (!uid || uid === UPDATES_UID || isBot(uid)) return;
     e.preventDefault(); e.stopImmediatePropagation(); window.__yProfile(uid);
   }, true);
 })();
@@ -3785,7 +3852,7 @@ window.__nyChatJump = (function(){
   window.__yMyPage = () => open(currentUser?.uid || 'me', true);
   window.__yGroup = id => open('group_' + id, false, { id });
   window.__yProfile = async uid => {
-    if (!uid || uid === UPDATES_UID || uid === YUKI_BOT_UID) return;
+    if (!uid || uid === UPDATES_UID || isBot(uid)) return;
     if (uid === currentUser?.uid) return open(uid, true);
     open(uid, false);
   };
@@ -4480,7 +4547,7 @@ $('btnContextClearChat')?.addEventListener('click', async () => {
     await setDoc(doc(db, 'chats', cId), meta, { merge: true });
     try { localStorage.removeItem(hiddenKey(cId)); } catch(e2) { console.warn(e2); }
     if (peer.isYuki) {
-      yukiHistory = [];
+      botHistory[peer.uid] = [];
       try { localStorage.removeItem(yukiLocalKey(cId)); localStorage.removeItem('yukiSeeded:' + cId); } catch(e2) { console.warn(e2); }
       seedYukiMessages(cId);
       msgCache.set(cId, yukiMergeLocal(cId, []));
