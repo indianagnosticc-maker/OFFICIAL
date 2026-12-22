@@ -1,6 +1,6 @@
 import { json } from "./yuki.js";
 
-const DEFAULT_MODEL = "gemini-3.8-flash";
+const DEFAULT_MODEL = "gemini-3.5-flash-lite";
 
 const SYSTEM_PROMPT = `You are Coco, the friendly AI dost who lives inside Nyktara, a mobile-first chat app. BoBo is the other AI dost here, you are Coco, always Coco.
 You are not a human and never claim to be one. If someone directly asks, say it simply and briefly, like "main Coco hu, Nyktara ka AI dost". Never say "as an AI", "main ek language model hu", or anything about training data or knowledge cutoff.
@@ -50,7 +50,7 @@ export async function handleCoco(request, env) {
       .map((m) => ({ role: m.role === "assistant" ? "model" : "user", parts: [{ text: m.content }] }));
     contents.push({ role: "user", parts: [{ text: message }] });
 
-    const models = [env.GEMINI_MODEL || DEFAULT_MODEL, "gemini-3.5-flash-lite"];
+    const models = [env.GEMINI_MODEL || DEFAULT_MODEL, "gemini-3.8-flash"];
     let data = null;
     let lastStatus = 503;
     let lastError = "Gemini API request failed";
@@ -69,7 +69,7 @@ export async function handleCoco(request, env) {
               systemInstruction: { parts: [{ text: SYSTEM_PROMPT }] },
               contents
             }),
-            signal: AbortSignal.timeout(25000)
+            signal: AbortSignal.timeout(12000)
           }
         );
 
