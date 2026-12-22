@@ -46,7 +46,7 @@ export async function handleCoco(request, env) {
 
     const contents = (Array.isArray(history) ? history : [])
       .filter((m) => m && (m.role === "user" || m.role === "assistant") && typeof m.content === "string")
-      .slice(-40)
+      .slice(-16)
       .map((m) => ({ role: m.role === "assistant" ? "model" : "user", parts: [{ text: m.content }] }));
     contents.push({ role: "user", parts: [{ text: message }] });
 
@@ -67,7 +67,11 @@ export async function handleCoco(request, env) {
             },
             body: JSON.stringify({
               systemInstruction: { parts: [{ text: SYSTEM_PROMPT }] },
-              contents
+              contents,
+              generationConfig: {
+                maxOutputTokens: 600,
+                thinkingConfig: { thinkingLevel: "minimal" }
+              }
             }),
             signal: AbortSignal.timeout(12000)
           }
