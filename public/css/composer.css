@@ -247,3 +247,4 @@ html body #screenChat .composer-dock .composer-inner:focus-within {
   background: rgba(24, 26, 32, 0.55) !important;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4), 0 8px 24px -4px rgba(0, 0, 0, 0.55) !important;
 }
+#screenChat .reply-bar-body b { margin-right: 6px !important; }
