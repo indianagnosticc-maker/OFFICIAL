@@ -2,7 +2,7 @@
   const SEL = '.chat-card, .gx-row, .gx-mr, .msg-menu-row, .profile-pill-btn, .gx-empty-create, .settings-row, .ai-companion-card, .rg-row, button';
   const drop = () => {
     const a = document.activeElement;
-    if (a && a !== document.body && a.matches && a.matches(SEL) && !a.matches('input,textarea,select,[contenteditable]')) { try { a.blur(); } catch (e) { console.warn(e); } }
+    if (a && a !== document.body && a.matches && a.matches(SEL) && !a.matches('input,textarea,select,[contenteditable]')) { try { a.blur(); } catch (e) {} }
   };
   ['pointerup', 'touchend', 'click'].forEach(ev => document.addEventListener(ev, () => { setTimeout(drop, 60); setTimeout(drop, 350); }, true));
 

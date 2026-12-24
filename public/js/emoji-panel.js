@@ -22,7 +22,7 @@
   function addRecent(em) {
     var r = getRecent().filter(function (x) { return x !== em; });
     r.unshift(em); r = r.slice(0, 24);
-    try { localStorage.setItem(KEY, JSON.stringify(r)); } catch (e) { console.warn(e); }
+    try { localStorage.setItem(KEY, JSON.stringify(r)); } catch (e) {}
   }
 
   tabs.style.setProperty('--n', SETS.length);
@@ -60,7 +60,7 @@
     if (typeof st !== 'number') { st = en = input.value.length; }
     input.setRangeText(em, st, en, 'end');
     var pos = st + em.length;
-    try { input.setSelectionRange(pos, pos); } catch (e) { console.warn(e); }
+    try { input.setSelectionRange(pos, pos); } catch (e) {}
     input.dispatchEvent(new Event('input', { bubbles: true }));
   }
 

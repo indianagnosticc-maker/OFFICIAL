@@ -3,9 +3,9 @@
 .messages-container > .chat-message-row.grp-end { margin-bottom: var(--msg-gap-out); }
 .messages-container .chat-message-row .msg-bubble,
 .messages-container .chat-message-row.is-mine .msg-bubble,
-.messages-container .chat-message-row:not(.is-mine) .msg-bubble { border-radius: var(--bub-r) !important; }
-.messages-container .chat-message-row.is-mine.grp-end .msg-bubble { border-bottom-right-radius: var(--tail-r) !important; }
-.messages-container .chat-message-row:not(.is-mine).grp-end .msg-bubble { border-bottom-left-radius: var(--tail-r) !important; }
+.messages-container .chat-message-row:not(.is-mine) .msg-bubble { border-radius: var(--bub-r); }
+.messages-container .chat-message-row.is-mine.grp-end .msg-bubble { border-bottom-right-radius: var(--tail-r); }
+.messages-container .chat-message-row:not(.is-mine).grp-end .msg-bubble { border-bottom-left-radius: var(--tail-r); }
 .chat-message-row .msg-bubble {
   transition: transform 0.12s ease-out, background-color 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease, filter 0.2s ease, color 0.2s ease, border-radius 0.18s ease;
 }

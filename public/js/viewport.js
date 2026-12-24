@@ -74,7 +74,7 @@ try {
   try{
     var saved=JSON.parse(localStorage.getItem(KEY)||'{}');
     for(k in DEF) if(typeof saved[k]==='number') P[k]=saved[k];
-  }catch(e){ console.warn(e); }
+  }catch (e) {}
   P.amoled=1; P.ts=0; P.cb=1;
   var NAMES={
     fs:['Small','Medium','Large'],
@@ -96,16 +96,18 @@ try {
       var sw=r.querySelector('[data-sw]'), val=r.querySelector('[data-val]');
       if(sw) sw.classList.toggle('on',pk==='amoled'?!!amEff:!!P[pk]);
       if(val&&NAMES[pk]) val.textContent=NAMES[pk][P[pk]];
+      if(pk==='mav'){ r.classList.toggle('pref-disabled',!!P.bub); r.style.opacity=P.bub?'.45':''; r.style.pointerEvents=P.bub?'none':''; }
     }
   }
-  function save(){ P.amoled=1; P.ts=0; P.cb=1; try{localStorage.setItem(KEY,JSON.stringify(P));}catch(e){ console.warn(e); } }
+  function save(){ P.amoled=1; P.ts=0; P.cb=1; try{localStorage.setItem(KEY,JSON.stringify(P));}catch (e) {} }
   document.addEventListener('click',function(e){
     var t=e.target;
     if(!t||!t.closest) return;
-    if(P.hp&&navigator.vibrate&&t.closest('button,.settings-row,.chat-card')){ try{navigator.vibrate(8);}catch(x){ console.warn(x); } }
+    if(P.hp&&navigator.vibrate&&t.closest('button,.settings-row,.chat-card')){ try{navigator.vibrate(8);}catch (x) {} }
     var r=t.closest('[data-pref]');
     if(!r) return;
     var pk=r.dataset.pref;
+    if(pk==='mav'&&P.bub) return;
     if(pk==='reset'){ for(var q in DEF) P[q]=DEF[q]; }
     else if(r.dataset.type==='cycle'){ P[pk]=(P[pk]+1)%Number(r.dataset.n); }
     else { P[pk]=P[pk]?0:1; }
@@ -128,56 +130,6 @@ try {
     } else { save(); apply(); }
   });
   apply();
-})();
-} catch (e) { console.error(e); }
-
-try {
-(function(){
-  var box=document.getElementById('messagesContainer');
-  if(!box) return;
-  var root=document.documentElement, raf=0, lastW=0;
-  function sigOf(b){ return b.textContent+'|'+box.clientWidth+'|'+(root.dataset.pFs||'')+'|'+(root.dataset.pCb||'')+'|'+(root.dataset.pTs||'')+'|'+(root.dataset.pBub||''); }
-  function run(){
-    raf=0;
-    if(!box.clientWidth) return;
-    var list=[].slice.call(box.querySelectorAll('.msg-bubble')).filter(function(b){ return b.__fit!==sigOf(b); });
-    if(!list.length) return;
-    list.forEach(function(b){ b.style.width=''; });
-    var info=list.map(function(b){
-      var cs=getComputedStyle(b), r=b.getBoundingClientRect(), rg=document.createRange(), maxR=0, i;
-      var tm = root.dataset.pBub==='1' ? b.querySelector(':scope > .msg-time') : null;
-      var pad=(parseFloat(cs.paddingRight)||0)+(parseFloat(cs.borderRightWidth)||0);
-      if(tm){
-        var all=[], maxB=-1, lastR=0;
-        [].slice.call(b.childNodes).forEach(function(n){
-          if(n===tm) return;
-          rg.selectNode(n);
-          var rs=rg.getClientRects();
-          for(var k=0;k<rs.length;k++){ if(rs[k].width>0) all.push(rs[k]); }
-        });
-        all.forEach(function(q){ if(q.right>maxR) maxR=q.right; if(q.bottom>maxB) maxB=q.bottom; });
-        all.forEach(function(q){ if(q.bottom>=maxB-2 && q.right>lastR) lastR=q.right; });
-        var tmW = tm.getBoundingClientRect().width + (parseFloat(getComputedStyle(tm).marginLeft)||0);
-        if(lastR && lastR+tmW>maxR) maxR=lastR+tmW;
-        return { b:b, h:r.height, w:r.width, need: maxR ? Math.ceil(maxR-r.left+pad)+1 : 0 };
-      }
-      rg.selectNodeContents(b);
-      var rects=rg.getClientRects();
-      for(i=0;i<rects.length;i++){ if(rects[i].width>0 && rects[i].right>maxR) maxR=rects[i].right; }
-      return { b:b, h:r.height, w:r.width, need: maxR ? Math.ceil(maxR-r.left+pad)+1 : 0 };
-    });
-    info.forEach(function(x){ if(x.need>0 && x.need<x.w-1) x.b.style.width=x.need+'px'; });
-    info.forEach(function(x){
-      if(x.b.style.width && x.b.getBoundingClientRect().height>x.h+1) x.b.style.width='';
-      x.b.__fit=sigOf(x.b);
-    });
-  }
-  function sched(){ if(!raf) raf=requestAnimationFrame(run); }
-  new MutationObserver(sched).observe(box,{childList:true,subtree:true,characterData:true});
-  new MutationObserver(sched).observe(root,{attributes:true,attributeFilter:['data-p-fs','data-p-cb','data-p-ts','data-p-bub']});
-  if(window.ResizeObserver) new ResizeObserver(function(){ var w=box.clientWidth; if(w!==lastW){ lastW=w; sched(); } }).observe(box);
-  if(document.fonts){ if(document.fonts.ready) document.fonts.ready.then(sched); }
-  sched();
 })();
 } catch (e) { console.error(e); }
 
@@ -248,3 +200,26 @@ try {
   });
 })();
 } catch (e) { console.error(e); }
+// Preserve visible message across bubble/normal mode switch
+(function(){
+  /* Keep the reading position when a view preference (bubbles, avatars, font) changes. */
+  let raf=0;
+  const stop=()=>{cancelAnimationFrame(raf);raf=0;};
+  document.addEventListener('touchstart',e=>{if(e.target.closest('.messages-container'))stop();},{capture:true,passive:true});
+  document.addEventListener('click',e=>{
+    if(!e.target.closest('[data-pref]'))return;
+    const box=document.querySelector('.messages-container');if(!box||!box.clientHeight)return;
+    stop();
+    const bottom=box.scrollHeight-box.scrollTop-box.clientHeight<90;
+    const mid=box.scrollTop+box.clientHeight/2;
+    const row=bottom?null:[...box.querySelectorAll('.chat-message-row')].find(r=>r.offsetTop+r.offsetHeight>mid);
+    const off=row?row.offsetTop-box.scrollTop:0,end=performance.now()+600;
+    const fix=()=>{
+      const prev=box.style.scrollBehavior;box.style.scrollBehavior='auto';
+      if(bottom)box.scrollTop=box.scrollHeight;else if(row&&row.isConnected)box.scrollTop=row.offsetTop-off;
+      box.style.scrollBehavior=prev;
+      raf=performance.now()<end?requestAnimationFrame(fix):0;
+    };
+    raf=requestAnimationFrame(fix);
+  },true);
+})();

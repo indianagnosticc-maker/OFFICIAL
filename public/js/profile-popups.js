@@ -8,7 +8,7 @@ setTimeout(function () {
   try {
     var c = document.getElementById('directsListContainer'), h = document.getElementById('homeEmptyState');
     if (c && h && !c.querySelector('.chat-card') && (window.__yRosterReady || !localStorage.getItem('yk_roster'))) { h.hidden = false; c.style.display = 'none'; }
-  } catch (e) { console.warn(e); }
+  } catch (e) {}
 }, 1800);
 
 document.addEventListener('click', function (e) {

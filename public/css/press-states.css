@@ -22,7 +22,7 @@
 #btnOpenSettings:active,
 #btnChatSettingsGear:active,
 #btnToggleSearch:active {
-  transform: scale(var(--press-scale)) !important;
+  transform: scale(var(--press-scale));
 }
 .chat-card,
 .msg-menu-row,
@@ -49,8 +49,8 @@
 #btnToggleSearch {
   transition: transform 0.12s ease-out, background-color 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease, filter 0.2s ease, color 0.2s ease;
 }
-.chat-card:active .chat-card-avatar { transform: none !important; }
+.chat-card:active .chat-card-avatar { transform: none; }
 
 #deleteAccountModal .del-actions .profile-pill-btn {
-  height: 40px !important; border-radius: 12px; font-size: 14px; font-weight: 500;
+  height: 40px; border-radius: 12px; font-size: 14px; font-weight: 500;
 }

@@ -20,7 +20,7 @@
   document.addEventListener('pointerdown',function(e){
     if(e.pointerType==='touch' && e.target.closest && e.target.closest('.msg-bubble, #msgMenu, #msgMenuScrim') && !kbOpen()) release();
   },true);
-  function refocus(){ try{ input.focus({preventScroll:true}); }catch(e){ console.warn(e); } }
+  function refocus(){ try{ input.focus({preventScroll:true}); }catch (e) {} }
   input.addEventListener('blur',function(){
     if(Date.now()>guardUntil){ focused=false; return; }
     refocus();

@@ -5,12 +5,12 @@
 
 #btnToggleSearch, #btnToggleSlide, #btnToggleTheme, #btnOpenSettings, #btnSearchToSlide, #btnSlideToSearch {
   width: 40px; height: 40px; border-radius: 50%;
-  background: var(--hdr-btn) !important; border: 0 !important; box-shadow: none !important;
+  background: var(--hdr-btn); border: 0; box-shadow: none;
   color: var(--hdr-ico);
   display: grid; place-items: center; padding: 0;
 }
 #btnToggleSearch:active, #btnToggleSlide:active, #btnToggleTheme:active, #btnOpenSettings:active, #btnSearchToSlide:active, #btnSlideToSearch:active {
-  background: var(--hdr-btn-press) !important; transform: scale(0.92);
+  background: var(--hdr-btn-press); transform: scale(0.92);
 }
 #btnToggleSearch svg, #btnToggleSlide svg, #btnOpenSettings svg, #btnSearchToSlide svg, #btnSlideToSearch svg {
   width: 20px; height: 20px; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
@@ -52,7 +52,7 @@
 :root:not([data-p-bub="1"]) .chat-message-row.dc-row .msg-bubble-wrap > .dc-reply { grid-column: 2; grid-row: 1; }
 :root:not([data-p-bub="1"]) .chat-message-row.dc-row .msg-bubble-wrap > .dc-av { grid-column: 1; grid-row: 2 / span 2; }
 :root:not([data-p-bub="1"]) .chat-message-row.dc-row .msg-bubble-wrap > .dc-name { grid-column: 2; grid-row: 2; }
-:root:not([data-p-bub="1"]) .chat-message-row.dc-row .msg-bubble-wrap > .msg-bubble { grid-column: 2; grid-row: 3; justify-self: start; align-self: start; line-height: 1.375; padding: 0 !important; }
+:root:not([data-p-bub="1"]) .chat-message-row.dc-row .msg-bubble-wrap > .msg-bubble { grid-column: 2; grid-row: 3; justify-self: start; align-self: start; line-height: 1.375; padding: 0; }
 :root:not([data-p-bub="1"]) .chat-message-row.dc-row .msg-bubble-wrap > .seen-tag { grid-column: 2; grid-row: 4; justify-self: end; }
 
 :root:not([data-p-bub="1"]) .chat-message-row.dc-row.grp-start .msg-bubble-wrap > .dc-av {
@@ -69,7 +69,7 @@
   font-size: 11px; line-height: 19px; color: var(--text-muted); opacity: 0.9; text-transform: uppercase; white-space: nowrap;
 }
 :root[data-p-ts="0"] .dc-name .dc-time { display: none; }
-:root[data-p-mav="0"] .chat-message-row .dc-av { display: none !important; }
+:root[data-p-mav="0"] .chat-message-row .dc-av { display: none; }
 
 :root:not([data-p-bub="1"]) .chat-message-row.dc-row .msg-bubble > .msg-quote { display: none; }
 :root:not([data-p-bub="1"]) .chat-message-row.dc-row.grp-start .msg-bubble-wrap > .dc-reply {
@@ -87,7 +87,7 @@
 
 :root:not([data-p-bub="1"]) .chat-message-row.dc-row .dc-reply,
 :root:not([data-p-bub="1"]) .chat-message-row.dc-row.is-mine .dc-reply {
-  background: none !important; border: 0 !important; border-left: 0 !important; box-shadow: none !important; border-radius: 0 !important; padding: 0 !important;
+  background: none; border: 0; border-left: 0; box-shadow: none; border-radius: 0; padding: 0;
 }
 
 :root:not([data-p-bub="1"]) .chat-message-row.dc-row .msg-time { font-size: 0; margin: 0; opacity: 1; }

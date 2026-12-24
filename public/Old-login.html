@@ -9,7 +9,7 @@ try{
     if(!recent.length){sessionStorage.setItem('hops',JSON.stringify([Date.now()]));location.replace('./index.html');}
     else document.documentElement.classList.add('boot');
   }
-}catch (err){ console.warn(err); }
+}catch (err) {}
 
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -93,7 +93,7 @@ button{position:relative;overflow:hidden}
 
 </style>
 <script>
-try{if(localStorage.getItem('theme')==='light')document.documentElement.classList.add('light')}catch (err){ console.warn(err); }
+try{if(localStorage.getItem('theme')==='light')document.documentElement.classList.add('light')}catch (err) {}
 
 </script>
 </head>
@@ -148,7 +148,7 @@ document.getElementById('theme').onclick=e=>{
   const root=document.documentElement,btn=e.currentTarget;
   const flip=()=>{
     const light=root.classList.toggle('light');
-    try{localStorage.setItem('theme',light?'light':'dark')}catch (err){ console.warn(err); }
+    try{localStorage.setItem('theme',light?'light':'dark')}catch (err) {}
   };
   btn.classList.toggle('spin');
   if(!document.startViewTransition||matchMedia('(prefers-reduced-motion: reduce)').matches)return flip();
@@ -296,7 +296,7 @@ try{
     google.accounts.id.initialize({client_id:CLIENT,use_fedcm_for_prompt:true,callback:res=>signIn(res.credential)});
     google.accounts.id.prompt(m=>{if(m.isSkippedMoment())redirect();});
   };
-  let last=null;try{last=JSON.parse(localStorage.getItem('last'));}catch (err){ console.warn(err); }
+  let last=null;try{last=JSON.parse(localStorage.getItem('last'));}catch (err) {}
   if(last?.email){
     main.classList.add('known');
     $('cont').hidden=false;
@@ -312,7 +312,7 @@ try{
     sessionStorage.removeItem('oauth');
     history.replaceState(null,'',location.pathname);
     const token=back.get('id_token');
-    let nonce;try{nonce=JSON.parse(atob(token.split('.')[1].replace(/-/g,'+').replace(/_/g,'/'))).nonce;}catch (err){ console.warn(err); }
+    let nonce;try{nonce=JSON.parse(atob(token.split('.')[1].replace(/-/g,'+').replace(/_/g,'/'))).nonce;}catch (err) {}
     if(token&&saved.state===back.get('state')&&saved.nonce===nonce)signIn(token);
     else say('Google sign-in cancelled.');
   }

@@ -32,7 +32,7 @@
 :root[data-theme="dark"][data-p-amoled="1"] .hdr-layer #inboxTabBar .inbox-tab { color: #8b8b8b; }
 :root[data-theme="dark"][data-p-amoled="1"] .hdr-layer #inboxTabBar .inbox-tab.active { color: #ffffff; }
 :root[data-theme="dark"][data-p-amoled="1"] .hdr-layer #inboxTabBar .inbox-tab-indicator { background: rgba(255, 255, 255, 0.14); box-shadow: none; }
-.app-header::after { content: none !important; }
-.app-header { border-bottom: 0 !important; box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05), 0 5px 10px -7px rgba(15, 23, 42, 0.10) !important; }
-:root[data-theme="dark"] .app-header { box-shadow: 0 1px 2px rgba(0, 0, 0, 0.22), 0 5px 10px -7px rgba(0, 0, 0, 0.40) !important; }
-:root[data-theme="dark"][data-p-amoled="1"] .app-header { box-shadow: 0 1px 2px rgba(0, 0, 0, 0.5), 0 5px 10px -7px rgba(0, 0, 0, 0.7) !important; }
+.app-header::after { content: none; }
+.app-header { border-bottom: 0; box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05), 0 5px 10px -7px rgba(15, 23, 42, 0.10); }
+:root[data-theme="dark"] .app-header { box-shadow: 0 1px 2px rgba(0, 0, 0, 0.22), 0 5px 10px -7px rgba(0, 0, 0, 0.40); }
+:root[data-theme="dark"][data-p-amoled="1"] .app-header { box-shadow: 0 1px 2px rgba(0, 0, 0, 0.5), 0 5px 10px -7px rgba(0, 0, 0, 0.7); }

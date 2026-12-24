@@ -1,6 +1,6 @@
-.chat-card.highlighted-blue { background: var(--card-bg) !important; box-shadow: none !important; color: inherit; }
-.chat-card.highlighted-blue .chat-card-name { color: var(--text-main) !important; }
-.chat-card.highlighted-blue .chat-card-preview, .chat-card.highlighted-blue .chat-card-time { color: var(--text-muted) !important; }
+.chat-card.highlighted-blue { background: var(--card-bg); box-shadow: none; color: inherit; }
+.chat-card.highlighted-blue .chat-card-name { color: var(--text-main); }
+.chat-card.highlighted-blue .chat-card-preview, .chat-card.highlighted-blue .chat-card-time { color: var(--text-muted); }
 .chat-card:active { background: var(--card-hover); box-shadow: none; }
 .chat-card:active .chat-card-name { color: var(--text-main); }
 .chat-card:active .chat-card-preview, .chat-card:active .chat-card-time { color: var(--text-muted); }
@@ -25,7 +25,7 @@
 @keyframes tapSweep { from { transform: translateX(-110%); } to { transform: translateX(110%); } }
 
 .chat-message-row { touch-action: pan-y; }
-.chat-message-row.swiping { overflow: visible; position: relative; contain: none !important; }
+.chat-message-row.swiping { overflow: visible; position: relative; contain: none; }
 .messages-container { overflow-x: hidden; }
 .chat-message-row.swiping .msg-bubble-wrap { will-change: transform; }
 .swipe-reply-ic {
@@ -40,16 +40,16 @@
 :root:not([data-p-bub="1"]) .messages-container .chat-message-row .msg-bubble,
 :root:not([data-p-bub="1"]) .messages-container .chat-message-row.is-mine .msg-bubble,
 :root:not([data-p-bub="1"]) .messages-container .chat-message-row:not(.is-mine) .msg-bubble {
-  background: transparent !important;
-  border: 0 !important;
-  box-shadow: none !important;
-  border-radius: 0 !important;
-  color: var(--text-main) !important;
-  padding: 2px 4px !important;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  border-radius: 0;
+  color: var(--text-main);
+  padding: 2px 4px;
   text-align: left;
 }
-:root:not([data-p-bub="1"]) .chat-message-row.menu-active .msg-bubble { filter: none; background: rgba(127,127,127,0.16) !important; border-radius: 8px !important; }
-:root:not([data-p-bub="1"]) .chat-message-row.flash .msg-bubble { animation: msgFlashFlat 1.2s ease; border-radius: 8px !important; }
+:root:not([data-p-bub="1"]) .chat-message-row.menu-active .msg-bubble { filter: none; background: rgba(127,127,127,0.16); border-radius: 8px; }
+:root:not([data-p-bub="1"]) .chat-message-row.flash .msg-bubble { animation: msgFlashFlat 1.2s ease; border-radius: 8px; }
 @keyframes msgFlashFlat { 0%, 55% { background: rgba(127,127,127,0.22); } 100% { background: transparent; } }
 :root:not([data-p-bub="1"]) .chat-message-row.is-mine .msg-quote { border-left-color: var(--primary-blue); background: rgba(100,116,139,0.14); }
 :root:not([data-p-bub="1"]) .msg-time { color: var(--text-muted); opacity: 0.85; }
@@ -57,9 +57,9 @@
 .seen-tag { font-size: 11px; line-height: 1; color: var(--text-muted); margin: 3px 4px 0; text-align: right; animation: seenIn 0.25s ease; }
 @keyframes seenIn { from { opacity: 0; transform: translateY(-3px); } to { opacity: 1; transform: none; } }
 
-:root[data-theme="dark"][data-p-amoled="1"] .ai-companion-card { background: #0a0a0a !important; box-shadow: none !important; border: 0 !important; }
-:root[data-theme="dark"][data-p-amoled="1"] .ai-companion-card > svg { color: #8c8c8c !important; }
-:root[data-theme="dark"][data-p-amoled="1"] .ai-companion-icon { box-shadow: none !important; }
-.ai-companion-icon.has-pfp { background: #f6efe6 !important; overflow: hidden; padding: 0; }
+:root[data-theme="dark"][data-p-amoled="1"] .ai-companion-card { background: #0a0a0a; box-shadow: none; border: 0; }
+:root[data-theme="dark"][data-p-amoled="1"] .ai-companion-card > svg { color: #8c8c8c; }
+:root[data-theme="dark"][data-p-amoled="1"] .ai-companion-icon { box-shadow: none; }
+.ai-companion-icon.has-pfp { background: #f6efe6; overflow: hidden; padding: 0; }
 .yuki-pfp-img { width: 100%; height: 100%; display: block; object-fit: cover; object-position: 50% 50%; transform: none; animation: none; }
 .chat-header-avatar .yuki-pfp-img { width: 100%; height: 100%; }

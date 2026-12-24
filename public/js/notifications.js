@@ -1,6 +1,11 @@
 try {
 (function(){
-  var items={}, wrap, bub, card;
+  var items={}, wrap, bub, card, dim, cross;
+  function unhold(){
+    if(dim){ dim.remove(); dim=null; }
+    if(cross){ cross.remove(); cross=null; }
+    if(wrap) wrap.classList.remove('drag');
+  }
   function el(tag,cls,text){ var e=document.createElement(tag); if(cls) e.className=cls; if(text!=null) e.textContent=text; return e; }
   function av(x,cls){
     var a=el('span','yn-av '+(cls||'')), ch=(x.name.charAt(0)||'?').toUpperCase();
@@ -11,7 +16,7 @@ try {
   }
   function ago(ms){ var m=Math.floor((Date.now()-ms)/60000); return m<1?'now':m<60?m+'m':m<1440?Math.floor(m/60)+'h':Math.floor(m/1440)+'d'; }
   var pos={side:'right',y:280};
-  try{ var sv=JSON.parse(localStorage.getItem('yukiBubPos')); if(sv) pos=sv; }catch(e){ console.warn(e); }
+  try{ var sv=JSON.parse(localStorage.getItem('yukiBubPos')); if(sv) pos=sv; }catch (e) {}
   function clampY(y){ return Math.max(10,Math.min(y,window.innerHeight-64)); }
   function place(){
     if(!wrap) return;
@@ -24,29 +29,57 @@ try {
   }
   window.addEventListener('resize',place);
   function draggable(){
-    var sx,sy,ox,oy,down=false,moved=false;
+    var sx,sy,ox,oy,down=false,moved=false,timer=0;
+    bub.addEventListener('contextmenu',function(e){ e.preventDefault(); });
+    function hold(){
+      if(!down||!wrap) return;
+      moved=true;
+      wrap.classList.remove('open'); wrap.classList.add('drag');
+      dim=el('div'); dim.id='ynDim';
+      cross=el('div'); cross.id='ynX';
+      cross.innerHTML='<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+      document.body.append(dim,cross);
+      try{ if(navigator.vibrate) navigator.vibrate(35); }catch (e) {}
+    }
+    function over(){
+      if(!cross) return false;
+      var a=bub.getBoundingClientRect(), b=cross.getBoundingClientRect();
+      return Math.hypot(a.left+a.width/2-b.left-b.width/2, a.top+a.height/2-b.top-b.height/2)<56;
+    }
     bub.addEventListener('pointerdown',function(e){
       var r=wrap.getBoundingClientRect();
       down=true; moved=false; sx=e.clientX; sy=e.clientY; ox=r.left; oy=r.top;
       bub.setPointerCapture(e.pointerId);
+      clearTimeout(timer); timer=setTimeout(hold,450);
     });
     bub.addEventListener('pointermove',function(e){
       if(!down) return;
       var dx=e.clientX-sx, dy=e.clientY-sy;
       if(!moved&&Math.hypot(dx,dy)<7) return;
+      clearTimeout(timer);
       moved=true;
       wrap.classList.remove('open'); wrap.classList.add('drag');
       wrap.style.left=Math.max(0,Math.min(ox+dx,document.documentElement.clientWidth-48))+'px';
       wrap.style.top=clampY(oy+dy)+'px';
+      if(cross){
+        var on=over();
+        if(on&&!cross.classList.contains('on')&&navigator.vibrate) navigator.vibrate(15);
+        cross.classList.toggle('on',on);
+      }
     });
-    function end(){
+    function end(e){
+      clearTimeout(timer);
       if(!down) return;
       down=false;
+      var drop=e.type==='pointerup'&&over();
+      unhold();
+      if(drop){ items={}; render(); return; }
       if(!moved) return;
+      if(!wrap) return;
       var r=wrap.getBoundingClientRect();
       pos={side:r.left+24<document.documentElement.clientWidth/2?'left':'right',y:r.top};
       wrap.classList.remove('drag'); void wrap.offsetWidth; place();
-      try{ localStorage.setItem('yukiBubPos',JSON.stringify(pos)); }catch(e){ console.warn(e); }
+      try{ localStorage.setItem('yukiBubPos',JSON.stringify(pos)); }catch (e) {}
     }
     bub.addEventListener('pointerup',end);
     bub.addEventListener('pointercancel',end);
@@ -66,6 +99,7 @@ try {
   function render(){
     var l=Object.keys(items).map(function(k){return items[k];}).sort(function(a,b){return b.ms-a.ms;});
     if(!l.length){
+      unhold();
       if(wrap){ var old=wrap; wrap=null; old.classList.remove('open'); old.classList.add('gone'); setTimeout(function(){ old.remove(); },260); }
       return;
     }
@@ -137,25 +171,25 @@ try {
 try {
 (function(){
   var seen=null, asked=false;
-  try{ if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function(){}); }catch(e){ console.warn(e); }
+  try{ if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function(){}); }catch (e) {}
   function ask(){
     if(asked||!('Notification' in window)||Notification.permission!=='default') return;
     asked=true;
-    try{ Notification.requestPermission(); }catch(e){ console.warn(e); }
+    try{ Notification.requestPermission(); }catch (e) {}
   }
   async function show(title,body,tag){
     var o={body:body,tag:tag,renotify:true,badge:undefined,data:{tag:tag}};
     try{
       var reg=('serviceWorker' in navigator)?(await navigator.serviceWorker.getRegistration()):null;
       if(reg&&reg.showNotification){ await reg.showNotification(title,o); return; }
-    }catch(e){ console.warn(e); }
-    try{ var n=new Notification(title,o); n.onclick=function(){ window.focus(); n.close(); }; }catch(e){ console.warn(e); }
+    }catch (e) {}
+    try{ var n=new Notification(title,o); n.onclick=function(){ window.focus(); n.close(); }; }catch (e) {}
   }
   document.addEventListener('click',function(e){
     var r=e.target&&e.target.closest&&e.target.closest('[data-pref="notif"]');
     if(!r) return;
     setTimeout(function(){
-      try{ var sp=JSON.parse(localStorage.getItem('yukiPrefs')||'{}'); if(sp.notif!==0){ asked=false; ask(); } else if(window.yukiPop){ window.yukiPop.sync([],null,null,false,[],[]); } }catch(x){ console.warn(x); }
+      try{ var sp=JSON.parse(localStorage.getItem('yukiPrefs')||'{}'); if(sp.notif!==0){ asked=false; ask(); } else if(window.yukiPop){ window.yukiPop.sync([],null,null,false,[],[]); } }catch (x) {}
     },0);
   });
   window.yukiSysNotify=function(title,body,tag){
@@ -163,7 +197,7 @@ try {
   };
   window.yukiNotifyCheck=function(list,me,activeChatId,muted,blocked){
     if(!me||!Array.isArray(list)) return;
-    var on=true; try{ var sp=JSON.parse(localStorage.getItem('yukiPrefs')||'{}'); if(sp.notif===0) on=false; }catch(x){ console.warn(x); }
+    var on=true; try{ var sp=JSON.parse(localStorage.getItem('yukiPrefs')||'{}'); if(sp.notif===0) on=false; }catch (x) {}
     document.addEventListener('pointerdown',ask,{once:true});
     var first=(seen===null); if(first) seen={};
     if(window.yukiPop) window.yukiPop.sync(list,me,activeChatId,on,muted,blocked);

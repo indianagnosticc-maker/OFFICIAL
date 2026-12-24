@@ -39,9 +39,9 @@ try {
       paint(to);
       nav.classList.remove('jelly'); void nav.offsetWidth; nav.classList.add('jelly');
     }
-    function later(){ if(pend) return; pend=1; requestAnimationFrame(function(){ pend=0; try{go(true);}catch(e){ console.warn(e); } }); }
+    function later(){ if(pend) return; pend=1; requestAnimationFrame(function(){ pend=0; try{go(true);}catch (e) {} }); }
     btns.forEach(function(btn){ new MutationObserver(later).observe(btn,{attributes:true,attributeFilter:['class']}); });
-    var rt=0; function relayout(){ clearTimeout(rt); rt=setTimeout(function(){ try{go(false);}catch(e){ console.warn(e); } },60); }
+    var rt=0; function relayout(){ clearTimeout(rt); rt=setTimeout(function(){ try{go(false);}catch (e) {} },60); }
     if(window.ResizeObserver) new ResizeObserver(relayout).observe(nav.parentElement);
     window.addEventListener('resize',relayout);
     if(document.fonts&&document.fonts.ready) document.fonts.ready.then(relayout);

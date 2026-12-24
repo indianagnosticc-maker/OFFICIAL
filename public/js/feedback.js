@@ -16,7 +16,7 @@ if (fbApp) {
   const accountAge = () => { const t = user && user.metadata ? Date.parse(user.metadata.creationTime) : NaN; return isNaN(t) ? -1 : Date.now() - t; };
   const seenKey = () => 'yuki_fb_seen_' + (user ? user.uid : '');
   const getSeen = () => { try { return Number(localStorage.getItem(seenKey())) || 0; } catch(e) { return 0; } };
-  const setSeen = () => { try { localStorage.setItem(seenKey(), String(version)); } catch(e) { console.warn(e); } };
+  const setSeen = () => { try { localStorage.setItem(seenKey(), String(version)); } catch (e) {} };
 
   const faces = () => document.querySelectorAll('#yukiFbFaces button');
   function paint(n){ faces().forEach(b => b.classList.toggle('sel', Number(b.dataset.r) === n)); }
@@ -54,7 +54,7 @@ if (fbApp) {
     const btn = $('yukiFbSend'); btn.disabled = true; $('yukiFbErr').textContent = '';
     try {
       let prof = {};
-      try { const s = await getDoc(doc(db, 'users', user.uid)); if (s.exists()) prof = s.data(); } catch(e) { console.warn(e); }
+      try { const s = await getDoc(doc(db, 'users', user.uid)); if (s.exists()) prof = s.data(); } catch (e) {}
       let pfp = '';
       try {
         pfp = (prof.photoURL && window.pfpSrc) ? window.pfpSrc(prof.photoURL) : (prof.photoURL || '');
