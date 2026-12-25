@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Privacy Policy · Nyktara Chats</title>
+<style>
+:root {
+  color-scheme: dark;
+  --bg: #0a0a0a;
+  --fg: #fff;
+  --text: #c4c4c4;
+  --muted: #8a8a8a;
+  --line: #232323;
+  --lime: #a3e96b;
+  --btn: #222;
+}
+:root.light {
+  color-scheme: light;
+  --bg: #fff;
+  --fg: #111;
+  --text: #444;
+  --muted: #6f6f6f;
+  --line: #e3e3e3;
+  --lime: #3d8a12;
+  --btn: #f0f0f0;
+}
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+body {
+  background: var(--bg);
+  color: var(--text);
+  font: 15px/1.75 Inter, system-ui, -apple-system, Roboto, sans-serif;
+}
+.wrap {
+  max-width: 640px;
+  margin: auto;
+  padding: 0 22px calc(36px + env(safe-area-inset-bottom, 0px));
+}
+header {
+  position: sticky;
+  top: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--bg);
+  padding: calc(18px + env(safe-area-inset-top, 0px)) 0 12px;
+}
+button {
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: none;
+  color: var(--fg);
+  cursor: pointer;
+}
+#back {
+  background: var(--btn);
+}
+svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+#theme svg {
+  width: 22px;
+  height: 22px;
+  transition: transform .5s cubic-bezier(.3, 1.4, .5, 1);
+}
+#theme .sun,
+.light #theme .moon {
+  display: block;
+}
+#theme .moon,
+.light #theme .sun {
+  display: none;
+}
+#theme.spin svg {
+  transform: rotate(360deg);
+}
+h1 {
+  color: var(--fg);
+  font-size: 28px;
+  font-weight: 600;
+  letter-spacing: -.5px;
+  margin-top: 18px;
+}
+small {
+  color: var(--muted);
+}
+.intro {
+  padding-bottom: 22px;
+  margin-top: 14px;
+  border-bottom: 1px solid var(--line);
+}
+h2 {
+  color: var(--fg);
+  font-size: 17px;
+  font-weight: 600;
+  margin: 28px 0 8px;
+}
+p + p {
+  margin-top: 10px;
+}
+b {
+  color: var(--fg);
+  font-weight: 500;
+}
+a {
+  color: var(--lime);
+  overflow-wrap: anywhere;
+}
+footer {
+  border-top: 1px solid var(--line);
+  margin-top: 36px;
+  padding-top: 18px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--muted);
+}
+</style>
+<script>
+  try {
+    if (localStorage.getItem("theme") === "light") document.documentElement.classList.add("light");
+  } catch (error) {}
+</script>
+</head>
+<body>
+<div class="wrap">
+<header>
+<button type="button" id="back" aria-label="Back">
+  <svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>
+</button>
+<button type="button" id="theme" aria-label="Change theme">
+<svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+<svg class="moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg>
+</button>
+</header>
+
+<h1>Privacy Policy</h1>
+<small>Last updated: 24 December 2026</small>
+<p class="intro">Nyktara is a chat app. This page tells you, in plain words, what we keep and why.</p>
+<h2>What we keep</h2>
+<p>Your name, email, username and profile photo. The messages, photos and groups you create. A few basics such as your device type, country and when you were last active. If you send feedback, we keep that too.</p>
+<h2>Why we keep it</h2>
+<p>To sign you in, deliver your messages, show your profile to other users, and keep the app safe and working. We don’t sell your data.</p>
+<h2>Who can see it</h2>
+<p>Other signed-in users can see your profile details, and this may include your email. Your chats are meant for the people in them. They are <b>not end-to-end encrypted</b>, and the people who run Nyktara can access stored data when needed, for example to fix problems or stop abuse.</p>
+<h2>Services we use</h2>
+<p>Google Firebase handles sign-in and data, and Cloudflare serves the app. To find your country we may ask ipapi.co, which sees your IP address.</p>
+
+<p>When you chat with <b>BoBo</b> or <b>Coco</b>, your message and recent chat context are sent to AI providers (Groq and Google) to write a reply. Please don’t share passwords or anything very personal with them.</p>
+<h2>On your device</h2>
+<p>We save some things in your browser, like your sign-in, theme and recent chats, so the app loads faster.</p>
+<h2>Your choices</h2>
+<p>You can edit your profile and block people in the app. To delete your account or data, write to us. Messages you already sent may remain in other people’s chats unless deleted.</p>
+<h2>Changes and contact</h2>
+<p>If this policy changes, we’ll update this page. Questions? Email <a href="mailto:indianagnosticc@gmail.com">indianagnosticc@gmail.com</a>.</p>
+
+<footer>© 2026 Nyktara Chats</footer>
+</div>
+<script>
+  const root = document.documentElement;
+
+  document.getElementById("back").onclick = () => {
+    if (history.length > 1) history.back();
+    else location.href = "./login.html";
+  };
+
+  document.getElementById("theme").onclick = (event) => {
+    const light = root.classList.toggle("light");
+    event.currentTarget.classList.toggle("spin");
+    try {
+      localStorage.setItem("theme", light ? "light" : "dark");
+    } catch (error) {}
+  };
+</script>
+</body>
+</html>

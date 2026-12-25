@@ -1,0 +1,5 @@
+CREATE TABLE IF NOT EXISTS docs(path TEXT PRIMARY KEY, parent TEXT NOT NULL, data TEXT NOT NULL, ver INTEGER NOT NULL);
+CREATE INDEX IF NOT EXISTS docs_at ON docs(parent, json_extract(data,'$.at.__ts'));
+CREATE TABLE IF NOT EXISTS guard(x INTEGER CHECK(0));
+CREATE TABLE IF NOT EXISTS members(uid TEXT NOT NULL, path TEXT NOT NULL, PRIMARY KEY(uid, path));
+CREATE INDEX IF NOT EXISTS members_path ON members(path);

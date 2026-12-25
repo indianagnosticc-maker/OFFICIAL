@@ -1,12 +1,1 @@
-.nyc{position:fixed;inset:0;z-index:100001;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(0,0,0,.45);touch-action:none;animation:nycF .18s ease;font-family:Roboto,system-ui,sans-serif}
-.nyc-box{--fg:#0b1230;width:100%;max-width:300px;box-sizing:border-box;padding:22px 18px 16px;border-radius:24px;background:#fff;color:var(--fg);box-shadow:0 18px 50px rgba(0,0,0,.25);animation:nycP .28s cubic-bezier(.22,1,.36,1)}
-.nyc-box p{margin:0 4px 20px;font-size:16px;line-height:1.45;font-weight:500;text-align:center}
-.nyc-box input{width:100%;box-sizing:border-box;margin:0 0 16px;padding:11px 12px;border:0;border-radius:12px;background:rgba(127,127,127,.14);color:inherit;font:inherit;font-size:13px}
-.nyc-btns{display:flex;gap:10px}
-.nyc-btns button{flex:1;height:44px;border:0;border-radius:22px;background:rgba(127,127,127,.14);color:inherit;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
-.nyc-btns .nyc-ok{background:#000;color:#fff}
-.nyc-btns .nyc-ok.danger{background:#ee2b47;color:#fff}
-:root[data-theme="dark"] .nyc-box{--fg:#fff;background:#1c1c1e;box-shadow:0 18px 50px rgba(0,0,0,.6)}
-:root[data-theme="dark"] .nyc-btns .nyc-ok:not(.danger){background:#fff;color:#000}
-@keyframes nycF{from{opacity:0}}
-@keyframes nycP{from{opacity:0;transform:scale(.9)}}
+.nyc{position:fixed;inset:0;z-index:100001;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(0,0,0,.45);touch-action:none;animation:nycF .18s ease;font-family:Roboto,system-ui,sans-serif}.nyc-box{--fg:#0b1230;width:100%;max-width:300px;box-sizing:border-box;padding:22px 18px 16px;border-radius:24px;background:#fff;color:var(--fg);box-shadow:0 18px 50px rgba(0,0,0,.25);animation:nycP .28s cubic-bezier(.22,1,.36,1)}.nyc-box p{margin:0 4px 20px;font-size:16px;line-height:1.45;font-weight:500;text-align:center}.nyc-box input{width:100%;box-sizing:border-box;margin:0 0 16px;padding:11px 12px;border:0;border-radius:12px;background:rgba(127,127,127,.14);color:inherit;font:inherit;font-size:13px}.nyc-btns{display:flex;gap:10px}.nyc-btns button{flex:1;height:44px;border:0;border-radius:22px;background:rgba(127,127,127,.14);color:inherit;font:inherit;font-size:14px;font-weight:600;cursor:pointer}.nyc-btns .nyc-ok{background:#000;color:#fff}.nyc-btns .nyc-ok.danger{background:#ee2b47;color:#fff}:root[data-theme=dark] .nyc-box{--fg:#fff;background:#1c1c1e;box-shadow:0 18px 50px rgba(0,0,0,.6)}:root[data-theme=dark] .nyc-btns .nyc-ok:not(.danger){background:#fff;color:#000}@keyframes nycF{from{opacity:0}}@keyframes nycP{from{opacity:0;transform:scale(.9)}}

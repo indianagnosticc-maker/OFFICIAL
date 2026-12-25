@@ -1,18 +1,1 @@
-(function(){
-  function f(e){ var t = e.target; return t && t.matches && t.matches('textarea.no-af-field') ? t : null; }
-  document.addEventListener('beforeinput', function(e){
-    var t = f(e); if (!t) return;
-    if (e.inputType === 'insertLineBreak' || e.inputType === 'insertParagraph') { e.preventDefault(); t.blur(); }
-  }, true);
-  document.addEventListener('keydown', function(e){
-    var t = f(e); if (t && e.key === 'Enter') { e.preventDefault(); t.blur(); }
-  }, true);
-  document.addEventListener('paste', function(e){
-    var t = f(e); if (!t) return;
-    var d = e.clipboardData && e.clipboardData.getData('text');
-    if (d == null || !/[\r\n]/.test(d)) return;
-    e.preventDefault();
-    t.setRangeText(d.replace(/[\r\n]+/g, ' '), t.selectionStart, t.selectionEnd, 'end');
-    t.dispatchEvent(new Event('input', { bubbles: true }));
-  }, true);
-})();
+var u=Object.defineProperty;var a=(n,t)=>u(n,"name",{value:t,configurable:true});(function(){function n(t){var e=t.target;return e&&e.matches&&e.matches("textarea.no-af-field")?e:null}a(n,"f");document.addEventListener("beforeinput",function(t){var e=n(t);if(!e)return;if(t.inputType==="insertLineBreak"||t.inputType==="insertParagraph"){t.preventDefault();e.blur()}},true);document.addEventListener("keydown",function(t){var e=n(t);if(e&&t.key==="Enter"){t.preventDefault();e.blur()}},true);document.addEventListener("paste",function(t){var e=n(t);if(!e)return;var r=t.clipboardData&&t.clipboardData.getData("text");if(r==null||!/[\r\n]/.test(r))return;t.preventDefault();e.setRangeText(r.replace(/[\r\n]+/g," "),e.selectionStart,e.selectionEnd,"end");e.dispatchEvent(new Event("input",{bubbles:true}))},true)})();

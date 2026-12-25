@@ -1,0 +1,78 @@
+.ny-react{position:absolute;z-index:92;height:48px;overflow:hidden;border-radius:24px;background:var(--card-bg);box-shadow:0 6px 22px rgba(15,23,42,.08),0 1px 4px rgba(15,23,42,.04)}
+:root[data-theme=dark] .ny-react{box-shadow:0 8px 24px rgba(0,0,0,.28)}
+:root[data-theme=dark][data-p-amoled="1"] .ny-react{background:#16181d;box-shadow:0 8px 26px rgba(0,0,0,.42)}
+.ny-bar{display:flex;align-items:center;justify-content:space-between;height:48px;padding:0 6px}
+.ny-em,.ny-more{display:grid;place-items:center;flex:none;width:36px;height:36px;padding:0;border:0;border-radius:50%;background:transparent;font-size:24px;line-height:1;cursor:pointer;transition:transform .12s ease,background-color .2s ease;-webkit-tap-highlight-color:transparent}
+.ny-em:active,.ny-more:active{transform:scale(1.25)}
+.ny-more{background:color-mix(in srgb,var(--text-main) 14%,transparent)}
+.ny-more{width:38px;height:38px}
+.ny-more svg{width:24px;height:24px;fill:none;stroke:var(--text-main);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.ny-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(38px,1fr));grid-auto-rows:40px;justify-items:center;align-items:center;height:100%;padding:8px;box-sizing:border-box;overflow-y:auto;overscroll-behavior:contain}
+.ny-less{position:absolute;right:8px;bottom:8px;background:color-mix(in srgb,var(--text-main) 14%,var(--card-bg))}
+.ny-grid{padding-bottom:46px}
+.ny-chips{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin-top:6px;clear:both}
+.ny-chip{display:inline-flex;align-items:center;gap:5px;height:28px;padding:0 4px 0 8px;border:0;outline:0;box-shadow:none;border-radius:14px;color:inherit;background:rgba(127,127,127,.2);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.ny-chip.on{background:#4a98e9;color:#fff}
+.chat-message-row.is-mine .ny-chip{background:rgba(127,127,127,.28)}
+.chat-message-row.is-mine .ny-chip.on{background:#fff;color:#1d6fd1}
+.ny-chip-em{font-size:15px;line-height:1}
+.ny-av{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;object-fit:cover;font-size:11px;background:rgba(127,127,127,.45)}
+.ny-count{font-size:12px;padding-right:4px}
+.msg-bubble .ny-chips>.msg-time{position:static;float:none;margin:0 0 0 auto;padding-left:8px;align-self:flex-end}
+:root:not([data-p-bub="1"]) .chat-message-row .ny-chip{border-radius:8px;padding:0 5px 0 8px;background:rgba(127,127,127,.18);color:inherit}
+:root:not([data-p-bub="1"]) .chat-message-row .ny-chip.on{background:rgba(127,127,127,.32);color:inherit}
+/* thinner pills; dark blue like the message bubble on incoming messages */
+.ny-chips .ny-chip{height:23px;gap:4px;padding-left:7px;padding-right:3px}
+.ny-chips .ny-chip-em{font-size:13px}
+.ny-chips .ny-av{width:17px;height:17px;font-size:10px}
+:root[data-p-bub="1"] .chat-message-row:not(.is-mine) .ny-chip.on{background:var(--bubble-outgoing);color:var(--bubble-outgoing-text)}
+.pc-wrap svg path.ny-msgi{stroke-width:1.25px!important}
+/* chat menu unrolls from its top right corner */
+#settingsDrawer#settingsDrawer.chat-context:not(.dp-ctx){transform-origin:100% 0;transform:scale(.55)!important;clip-path:inset(0 0 65% 0 round 18px);transition:transform .18s ease,clip-path .18s ease,opacity .15s ease,visibility 0s linear .18s!important}
+#settingsDrawer#settingsDrawer.chat-context.active:not(.dp-ctx){transform:none!important;clip-path:inset(-40px -40px -40px -40px round 18px);transition:transform .26s cubic-bezier(.2,.8,.2,1),clip-path .32s cubic-bezier(.2,.8,.2,1),opacity .12s ease,visibility 0s!important}
+@media(prefers-reduced-motion:reduce){#settingsDrawer#settingsDrawer.chat-context:not(.dp-ctx){transition-duration:.01ms!important}}
+:root[data-p-rm="1"] #settingsDrawer#settingsDrawer.chat-context:not(.dp-ctx){transition-duration:.01ms!important}
+.ny-chips .ny-chip{height:27px;gap:5px;padding-left:9px;padding-right:4px}
+.ny-chips .ny-chip-em{font-size:15px}
+.ny-chips .ny-av{width:19px;height:19px}
+:root[data-p-bub="1"] .chat-message-row.is-mine .ny-chip,:root[data-p-bub="1"] .chat-message-row.is-mine .ny-chip.on{background:rgba(70,74,84,.42);color:#fff}
+.messages-container .chat-message-row .msg-bubble:has(.ny-chip:active){transform:none!important}
+:root[data-p-bub="1"] .chat-message-row:not(.is-mine) .ny-chip,:root[data-p-bub="1"] .chat-message-row:not(.is-mine) .ny-chip.on{background:var(--bubble-outgoing);color:var(--bubble-outgoing-text)}
+
+:root:not([data-theme=dark])[data-p-bub="1"] .chat-message-row:not(.is-mine) .ny-chip,:root:not([data-theme=dark])[data-p-bub="1"] .chat-message-row:not(.is-mine) .ny-chip.on{background:#b9dcff;color:#0b2a4a}
+.ny-chips .ny-chip{height:24px}
+:root[data-theme=dark][data-p-bub="1"] .chat-message-row:not(.is-mine) .ny-chip,:root[data-theme=dark][data-p-bub="1"] .chat-message-row:not(.is-mine) .ny-chip.on{background:#0b84ff;color:#fff}
+.ny-emoji{display:inline-block;width:1.15em;height:1.15em;vertical-align:-.2em;object-fit:contain}
+.ny-chip-em .ny-emoji{width:16px;height:16px;vertical-align:-3px}
+.ny-em .ny-emoji{width:26px;height:26px;vertical-align:middle}
+.ny-chip-em .ny-emoji{width:19px;height:19px;vertical-align:-4px}
+:root[data-theme=dark][data-p-bub="1"] .msg-bubble.emo>.msg-time{background:rgba(255,255,255,.16)!important;color:#fff!important}
+.msg-bubble.emo>.msg-text .ny-emoji{width:52px;height:52px;vertical-align:middle}
+.msg-bubble.emo>.msg-text:has(.ny-emoji:nth-of-type(2)) .ny-emoji{width:42px;height:42px}
+.msg-bubble.emo>.msg-text:has(.ny-emoji:nth-of-type(3)) .ny-emoji{width:34px;height:34px}
+.msg-bubble.emo>.msg-text:has(.ny-emoji:nth-of-type(5)) .ny-emoji{width:26px;height:26px}
+.ny-emoji{filter:saturate(1.25) contrast(1.08)}
+.msg-bubble.emo>.msg-text .ny-emoji{margin:0 1px}
+.msg-bubble.emo>.msg-time{background:rgba(127,127,127,.35)!important;color:#fff!important;border-radius:999px;padding:2px 8px!important}
+:root:not([data-theme=dark]) .msg-bubble.emo>.msg-time{color:#222!important}
+.chat-message-row.is-mine .msg-bubble.emo>.msg-time{margin-left:auto!important;margin-right:0!important}
+:root:root:root:root:root:root:root:root:root:root[data-theme=dark][data-p-bub="1"] .msg-bubble.emo>.msg-time{background:rgba(255,255,255,.22)!important;color:#fff!important}
+.msg-bubble.emo>.msg-text .ny-emoji{width:72px;height:72px}
+.msg-text .ny-emoji{margin:0 2px}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-p-bub="1"] body .messages-container .chat-message-row .msg-bubble-wrap:has(.msg-text .ny-emoji){max-width:min(88vw,520px)!important}
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root[data-p-bub="1"] body .messages-container .chat-message-row .msg-bubble:not(.emo):not(.ph):has(.msg-text .ny-emoji){max-width:min(88vw,520px)!important}
+
+/* Telegram jaisa time: last line me jagah ho to wahi, warna agli line me bina faltu gap */
+:root:root:root:root:root:root:root:root:root:root:root:root[data-p-bub="1"] .messages-container .chat-message-row .msg-bubble:not(.emo):not(.ph)>.msg-time{margin:3px 0 0 12px!important;position:relative;top:2px}
+/* kone wala reaction pill */
+:root[data-p-bub="1"] .messages-container .chat-message-row.has-react{margin-bottom:23px!important}
+:root[data-p-bub="1"] .messages-container .chat-message-row .msg-bubble:has(>.ny-chips){position:relative!important;overflow:visible!important}
+:root[data-p-bub="1"] .messages-container .chat-message-row .msg-bubble>.ny-chips{position:absolute;bottom:-21px;right:6px;z-index:3;display:flex;flex-wrap:nowrap;gap:2px;margin:0;width:max-content;clear:none}
+:root[data-p-bub="1"] .messages-container .chat-message-row.is-mine .msg-bubble>.ny-chips{right:auto;left:6px}
+:root[data-p-bub="1"] .messages-container .chat-message-row .msg-bubble>.ny-chips>.ny-chip{display:inline-flex;align-items:center;justify-content:center;gap:3px;height:24px!important;min-width:32px;padding:0 6px!important;border-radius:12px!important;border:2px solid var(--app-bg)!important;background:#e9eaed!important;color:#111!important;font-size:11px;box-sizing:border-box;line-height:1}
+:root[data-theme=dark][data-p-bub="1"] .messages-container .chat-message-row .msg-bubble>.ny-chips>.ny-chip{background:#262a31!important;color:#fff!important}
+:root[data-p-bub="1"] .messages-container .msg-bubble>.ny-chips .ny-chip-em{font-size:13px}
+:root[data-p-bub="1"] .messages-container .msg-bubble>.ny-chips .ny-chip-em .ny-emoji{width:14px;height:14px;vertical-align:-2px;margin:0}
+/* width naapte waqt pill ko ginna nahi */
+:root[data-p-bub="1"] .messages-container .msg-bubble.ny-measure>.ny-chips{display:none}
+.msg-bubble,.msg-text{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}

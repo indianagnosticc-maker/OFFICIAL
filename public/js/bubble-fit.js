@@ -1,74 +1,53 @@
-/* Shrink-wrap chat bubbles to their longest text line (bubble mode only). */
-(function () {
-  var box = document.getElementById('messagesContainer');
+// Telegram jaisa: size browser naapta hai, ye sirf right side ki khaali jagah hatata hai.
+// Rule: width kam karo jab tak bubble ki height na badle (yaani koi line nayi na bane).
+(() => {
+  const box = document.getElementById("messagesContainer");
   if (!box) return;
-  var root = document.documentElement, raf = 0;
+  const root = document.documentElement;
+  let queued = false;
 
-  function lines(el) {
-    var out = [], w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), r = document.createRange(), n;
-    while ((n = w.nextNode())) {
-      r.selectNodeContents(n);
-      Array.prototype.forEach.call(r.getClientRects(), function (c) {
-        if (!c.width) return;
-        var l = out[out.length - 1];
-        if (l && c.top < l.bottom - c.height / 2) {
-          l.left = Math.min(l.left, c.left); l.right = Math.max(l.right, c.right); l.bottom = Math.max(l.bottom, c.bottom);
-        } else out.push({ left: c.left, right: c.right, top: c.top, bottom: c.bottom });
-      });
+  let gen = 0;
+  const shrink = (b) => {
+    const key = [gen, box.clientWidth, root.dataset.pBub, root.dataset.pFs, b.innerHTML].join("|");
+    if (b.__fit && b.__fit.k === key && b.__fit.w === b.style.width) return;
+    measure(b);
+    b.__fit = { k: key, w: b.style.width };
+  };
+  const measure = (b) => {
+    b.style.removeProperty("width");
+    if (root.dataset.pBub !== "1" || !b.offsetWidth) return;
+    const set = (w) => b.style.setProperty("width", w + "px", "important");
+    b.classList.add("ny-measure"); // reaction pill width me nahi gina jaata
+    const height = b.offsetHeight;
+    // ek line wale message me sikodne ko kuch nahi (aur lambi chat tez khulti hai)
+    if (height < 2 * (parseFloat(getComputedStyle(b).lineHeight) || 20)) { b.classList.remove("ny-measure"); return; }
+    let lo = 40, hi = b.offsetWidth;
+    while (lo < hi) {
+      const mid = (lo + hi) >> 1;
+      set(mid);
+      if (b.offsetHeight > height || b.scrollWidth > b.clientWidth) lo = mid + 1;
+      else hi = mid;
     }
-    return out;
-  }
+    b.classList.remove("ny-measure");
+    set(hi);
+  };
 
-  function fit() {
-    raf = 0;
-    var top = box.scrollTop, atBottom = box.scrollHeight - top - box.clientHeight < 2;
-    measure();
-    var want = atBottom ? box.scrollHeight - box.clientHeight : top;
-    if (Math.abs(box.scrollTop - want) >= 1) {
-      var prev = box.style.scrollBehavior;
-      box.style.scrollBehavior = 'auto';
-      box.scrollTop = want;
-      box.style.scrollBehavior = prev;
-    }
-  }
-
-  function measure() {
-    var all = box.querySelectorAll('.msg-bubble:not(.emo):not(.ph)');
-    all.forEach(function (b) { b.style.removeProperty('width'); b.classList.remove('tm-below'); });
-    if (root.dataset.pBub !== '1') return;
-    var jobs = [];
-    all.forEach(function (b) {
-      var text = b.querySelector(':scope > .msg-text'), time = b.querySelector(':scope > .msg-time');
-      if (!text || !b.offsetWidth || b.querySelector(':scope > .msg-photo')) return;
-      var scale = b.getBoundingClientRect().width / b.offsetWidth || 1;
-      var ls = lines(text);
-      if (!ls.length) return;
-      // single line with time beside it is already tight
-      if (ls.length === 1 && time && time.getBoundingClientRect().top < ls[0].bottom) return;
-      var widest = Math.max.apply(null, ls.map(function (l) { return l.right - l.left; })) / scale;
-      var need = widest, below = false;
-      if (time && time.offsetWidth) {
-        var cs = getComputedStyle(time), last = ls[ls.length - 1];
-        var tw = time.getBoundingClientRect().width / scale + parseFloat(cs.marginLeft || 0);
-        var tr = time.getBoundingClientRect();
-        below = tr.top + tr.height / 2 > last.bottom;
-        need = Math.max(widest, below ? time.offsetWidth : (last.right - last.left) / scale + tw);
-      }
-      var s = getComputedStyle(b);
-      var w = Math.ceil(need + parseFloat(s.paddingLeft) + parseFloat(s.paddingRight)) + 1;
-      jobs.push([b, Math.min(w, Math.ceil(b.getBoundingClientRect().width / scale)), below]);
+  const fit = () => {
+    queued = false;
+    const atEnd = box.scrollHeight - box.scrollTop - box.clientHeight < 2;
+    // reply / forward / photo wale bubble ko browser par hi chhodo, warna unka text kat sakta hai
+    box.querySelectorAll(".msg-bubble:not(.emo):not(.ph):not(.is-deleted)").forEach((b) => {
+      if (!b.__stop && !b.querySelector(".msg-quote,.msg-fwd,.msg-photo")) shrink(b);
     });
-    jobs.forEach(function (j) {
-      if (j[2]) j[0].classList.add('tm-below');
-      j[0].style.setProperty('width', j[1] + 'px', 'important');
-    });
-  }
-  window.__nyFit = measure;
-  function sched() { if (!raf) raf = requestAnimationFrame(fit); }
+    if (atEnd) box.scrollTo({ top: box.scrollHeight, behavior: "instant" });
+  };
+  const later = () => { if (!queued) { queued = true; requestAnimationFrame(fit); } };
 
-  new MutationObserver(sched).observe(box, { childList: true, subtree: true, characterData: true });
-  new MutationObserver(sched).observe(root, { attributes: true });
-  if (window.ResizeObserver) new ResizeObserver(sched).observe(box);
-  if (document.fonts) { document.fonts.ready.then(sched); document.fonts.addEventListener('loadingdone', sched); }
-  sched();
+  window.__nyFit = fit;
+  new MutationObserver(later).observe(box, { childList: true, subtree: true, characterData: true });
+  new MutationObserver(later).observe(root, { attributes: true });
+  let width = 0;
+  new ResizeObserver(() => { if (box.clientWidth !== width) { width = box.clientWidth; later(); } }).observe(box);
+  document.fonts?.ready.then(() => { gen++; later(); });
+  later();
 })();

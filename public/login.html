@@ -3,18 +3,19 @@
 <head>
 <meta charset="UTF-8">
 <script>
-try {
-  const recent = JSON.parse(sessionStorage.getItem('hops') || '[]')
-    .filter(t => Date.now() - t < 30000);
-  if (localStorage.getItem('ready')) {
-    if (!recent.length) {
-      sessionStorage.setItem('hops', JSON.stringify([Date.now()]));
-      location.replace('./index.html');
-    } else {
-      document.documentElement.classList.add('boot');
+  try {
+    const hops = JSON.parse(sessionStorage.getItem("hops") || "[]").filter((time) => Date.now() - time < 30000);
+    if (localStorage.getItem("ready")) {
+      if (!hops.length) {
+        sessionStorage.setItem("hops", JSON.stringify([Date.now()]));
+        location.replace("./index.html");
+      } else {
+        document.documentElement.classList.add("boot");
+      }
     }
+  } catch (error) {
+    console.warn(error);
   }
-} catch (err) {}
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Nyktara Chats</title>
@@ -22,7 +23,6 @@ try {
 <link rel="preconnect" href="https://identitytoolkit.googleapis.com">
 <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/12.19.0/firebase-app.js">
 <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/12.19.0/firebase-auth.js">
-<link rel="modulepreload" href="https://www.gstatic.com/firebasejs/12.19.0/firebase-firestore-lite.js">
 <link rel="prefetch" href="./index.html">
 <script src="https://accounts.google.com/gsi/client" async></script>
 <style>
@@ -58,7 +58,8 @@ body {
   display: flex;
   flex-direction: column;
 }
-button,input {
+button,
+input {
   font: inherit;
   color: inherit;
   border: 0;
@@ -104,7 +105,6 @@ form {
   display: flex;
   flex-direction: column;
 }
-
 label {
   font-size: 14px;
   margin-bottom: 9px;
@@ -170,7 +170,6 @@ label b {
 #msg.ok {
   color: var(--lime);
 }
-
 .or {
   display: flex;
   align-items: center;
@@ -179,7 +178,8 @@ label b {
   color: var(--muted);
   margin: 10px 0 20px;
 }
-.or:before,.or:after {
+.or:before,
+.or:after {
   content: "";
   flex: 1;
   height: 1px;
@@ -256,13 +256,16 @@ footer button {
 h1 {
   order: 0;
 }
-.login .s,.login .n,.signup .l,.signup:not(.step2) .p,.setup .nosetup {
+.login .s,
+.login .n,
+.signup .l,
+.signup:not(.step2) .p,
+.setup .nosetup {
   display: none!important;
 }
 .boot .wrap {
   display: none;
 }
-
 #loader {
   display: none;
   position: fixed;
@@ -278,7 +281,11 @@ h1 {
 .boot #loader {
   display: block;
 }
-@keyframes spin { to{transform:rotate(360deg)} }
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
 button {
   position: relative;
   overflow: hidden;
@@ -295,8 +302,12 @@ button {
   transform: scale(0);
   animation: ripple .55s ease-out forwards;
 }
-@keyframes ripple { to{transform:scale(1);opacity:0} }
-
+@keyframes ripple {
+  to {
+    transform: scale(1);
+    opacity: 0;
+  }
+}
 #theme {
   position: absolute;
   top: calc(18px + env(safe-area-inset-top,0px));
@@ -316,10 +327,12 @@ button {
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-#theme .sun,.light #theme .moon {
+#theme .sun,
+.light #theme .moon {
   display: block;
 }
-#theme .moon,.light #theme .sun {
+#theme .moon,
+.light #theme .sun {
   display: none;
 }
 .boot #theme {
@@ -348,7 +361,8 @@ button {
   background: #111;
   color: #fff;
 }
-.light #btnGuestAuth svg,.light #eye path,.light #eye circle {
+.light #eye path,
+.light #eye circle {
   fill: #333;
 }
 .light #eye circle {
@@ -364,7 +378,6 @@ button {
   border-color: #eee;
   border-top-color: #111;
 }
-
 #gbox {
   display: flex;
   justify-content: center;
@@ -403,8 +416,15 @@ button {
   width: 100%;
   min-width: 0;
 }
-.known #btnGuestAuth,.known #btnGoogleAuth {
-  padding-left: 30px;
+.known #btnGoogleAuth {
+  grid-column: 1/-1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+.known #btnGoogleAuth svg {
+  position: static;
 }
 .known #gbox {
   overflow: hidden;
@@ -415,16 +435,18 @@ button {
 #theme.spin svg {
   transform: rotate(360deg);
 }
-::view-transition-old(root),::view-transition-new(root) {
+::view-transition-old(root),
+::view-transition-new(root) {
   animation: none;
   mix-blend-mode: normal;
 }
 </style>
 <script>
-try {
-  if (localStorage.getItem('theme') === 'light')
-    document.documentElement.classList.add('light');
-} catch (err) {}
+  try {
+    if (localStorage.getItem("theme") === "light") document.documentElement.classList.add("light");
+  } catch (error) {
+    console.warn(error);
+  }
 </script>
 </head>
 <body>
@@ -439,7 +461,6 @@ try {
   <h1 id="title">Get your free account</h1>
   <div class="soc nosetup">
     <button type="button" id="cont" hidden><span></span><small></small></button>
-    <button type="button" id="btnGuestAuth"><svg viewBox="0 0 24 24" fill="#fff"><circle cx="12" cy="8" r="4.5"/><path d="M3.500 21c0-4.500 4-7 8.500-7s8.500 2.500 8.500 7z"/></svg>Continue as Guest</button>
     <button type="button" id="btnGoogleAuth"><svg viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>Continue with Google</button>
   </div>
   <div class="or nosetup">OR</div>
@@ -456,249 +477,360 @@ try {
     <button id="btnAuthSubmit">Continue with Email</button>
     <p id="msg" role="status"></p>
   </form>
-  <p class="switch s nosetup">Already have an account<button type="button" id="btnToggleAuthMode">Login</button></p>
-  <footer class="l nosetup">Nyktara Chats uses your email only to sign you in. By continuing you agree to our Privacy Policy. <button type="button" id="privacyLink">Learn more</button><p id="privacyText" hidden>We never sell your personal information. Your sign-in is saved on this device until you log out.</p></footer>
+  <footer class="l nosetup">Nyktara Chats uses your email only to sign you in. By continuing you agree to our Privacy Policy. <button type="button" id="privacyLink">Learn more</button></footer>
 </main>
 </div>
 <script>
-document.addEventListener('pointerdown', e => {
-  const b = e.target.closest('#btnAuthSubmit,#btnGoogleAuth,#btnGuestAuth');
-  if (!b || b.disabled) return;
-  const box = b.getBoundingClientRect();
-  const x = e.clientX - box.left, y = e.clientY - box.top;
-  const size = 2 * Math.hypot(Math.max(x, box.width - x), Math.max(y, box.height - y));
-  const dot = document.createElement('span');
-  dot.className = 'ripple';
-  dot.style.cssText = `width:${size}px;height:${size}px;left:${x - size / 2}px;top:${y - size / 2}px`;
-  b.append(dot);
-  dot.onanimationend = () => dot.remove();
-});
-</script>
-<script>
-document.getElementById('theme').onclick = e => {
-  const root = document.documentElement, btn = e.currentTarget;
-  const flip = () => {
-    const light = root.classList.toggle('light');
-    try { localStorage.setItem('theme', light ? 'light' : 'dark'); } catch (err) {}
-  };
-  btn.classList.toggle('spin');
-  if (!document.startViewTransition ||
-      matchMedia('(prefers-reduced-motion: reduce)').matches) return flip();
-  const box = btn.getBoundingClientRect();
-  const x = box.left + box.width / 2, y = box.top + box.height / 2;
-  const end = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
-  document.startViewTransition(flip).ready.then(() => {
-        const d = Math.ceil(end * 2 / .7), soft = 'radial-gradient(circle closest-side, #000 70%, transparent 100%)';
-        const at = (s, px, py) => ({ maskImage: soft, webkitMaskImage: soft, maskRepeat: 'no-repeat', webkitMaskRepeat: 'no-repeat', maskSize: s + 'px ' + s + 'px', webkitMaskSize: s + 'px ' + s + 'px', maskPosition: px + 'px ' + py + 'px', webkitMaskPosition: px + 'px ' + py + 'px' });
-        root.animate([at(0,x,y),at(d,x-d/2,y-d/2)],{duration:600,easing:'ease-in-out',fill:'both',pseudoElement:'::view-transition-new(root)'});
-  });
-};
-</script>
-<script type="module">
-const V='https://www.gstatic.com/firebasejs/12.19.0/firebase-';
-const $=id=>document.getElementById(id);
-const APP='./index.html';
-let signup=false,A,F,auth,db;
-const swap=async change=>change();
-const buttons=['btnGoogleAuth','btnGuestAuth','btnAuthSubmit'].map($);
-const busy=v=>buttons.forEach(b=>b.disabled=v);
-const say=(t,ok)=>{$('msg').textContent=t;$('msg').className=ok?'ok':'';};
-const errors={
-  timeout:'No response. Open the hosted link in Chrome or Safari, not a preview or in-app browser.',
-  'auth/operation-not-supported-in-this-environment':'Sign-in does not work here. Open the hosted link in Chrome or Safari.',
-  'auth/weak-password':'Password is too weak.',
-  'auth/too-many-requests':'Too many attempts. Try again later.',
-  'auth/user-disabled':'This account is disabled.',
-  'auth/email-already-in-use':'This email is already in use.',
-  'auth/invalid-email':'Enter a valid email address.',
-  'auth/invalid-credential':'Sign-in rejected. Check your password, or the Google client ID in Firebase.',
-  'auth/unauthorized-domain':'Add this domain in Firebase > Authentication > Authorized domains.',
-  'auth/operation-not-allowed':'Enable this sign-in method in Firebase Authentication.',
-  'auth/admin-restricted-operation':'Enable Anonymous sign-in in Firebase Authentication.',
-  'auth/popup-blocked':'Popup blocked. Allow popups and try again.',
-  'auth/popup-closed-by-user':'Google sign-in cancelled.',
-  'auth/network-request-failed':'Network error. Check your connection.'
-};
-async function run(task){
-  if(!/^https?:$/.test(location.protocol))return say('This file is opened locally. Host it (https) to sign in.');
-  busy(true);
-  let timer;
-  const limit=new Promise((_,no)=>timer=setTimeout(()=>no({code:'timeout'}),30000));
-  try{await Promise.race([task(),limit]);}
-  catch(e){console.error(e);say(errors[e.code]||(e.message==='TAKEN'?'Username already taken.':'Failed: '+(e.code||e.message)));}
-  finally{clearTimeout(timer);busy(false);}
-}
-
-let view='signup',setupMode=false;
-const main=document.querySelector('main');
-function render(v){
-  view=['login','step2'].includes(v)?v:'signup';
-  signup=view!=='login';
-  main.className=(signup?'signup':'login')+(view==='step2'?' step2':'')+(main.classList.contains('known')?' known':'');
-  $('title').textContent=signup?'Get your free account':'Log in to Nyktara';
-  $('btnAuthSubmit').textContent=!signup?'Login':view==='step2'?'Create account':'Continue with Email';
-  $('authPassword').autocomplete=signup?'new-password':'current-password';
-  say('');
-}
-const open_=v=>{history.pushState({v},'');render(v);};
-$('btnToggleAuthMode').onclick=()=>open_('login');
-$('back').onclick=()=>{if(!setupMode&&view==='signup')open_('login');else history.back();};
-let onBack=()=>{};
-$('eye').onclick=()=>{const f=$('authPassword');f.type=f.type==='password'?'text':'password';$('eye').style.opacity=f.type==='text'?.5:1;};
-addEventListener('popstate',e=>setupMode?onBack():render(e.state?.v));
-const reveal=()=>{document.documentElement.classList.remove('boot');clearTimeout(bootTimer);};
-const bootTimer=setTimeout(()=>reveal(),8000);
-if(!/^https?:$/.test(location.protocol))reveal();
-$('privacyLink').onclick=e=>{e.preventDefault();$('privacyText').hidden=!$('privacyText').hidden;};
-$('authForm').onsubmit=e=>e.preventDefault();
-render(history.state?.v);
-
-try{
-  const fsLoad=import(V+'firestore-lite.js');
-  const [app,a]=await Promise.all([import(V+'app.js'),import(V+'auth.js')]);
-  A=a;
-  const fb=app.initializeApp({apiKey:"AIzaSyDZWHHSGkbdN5NLRdBKwecHHf7m2yu5cAk",authDomain:"yuki-820b3.firebaseapp.com",projectId:"yuki-820b3",storageBucket:"yuki-820b3.firebasestorage.app",messagingSenderId:"1055284096143",appId:"1:1055284096143:web:f9463859371eb606db14fa"});
-  auth=A.initializeAuth(fb,{persistence:[A.indexedDBLocalPersistence,A.browserLocalPersistence]});
-  const ready=fsLoad.then(f=>{F=f;db=f.getFirestore(fb);});
-  ready.catch(e=>{console.error(e);say('Could not connect. Reload the page.');});
-  let current;
-  const go=()=>{
-    const hops=JSON.parse(sessionStorage.getItem('hops')||'[]').filter(t=>Date.now()-t<30000);
-    if(hops.length>=3){reveal();say('Could not open the chat. Reload the page.');return;}
-    sessionStorage.setItem('hops',JSON.stringify([...hops,Date.now()]));
-    localStorage.setItem('ready',current);
-    location.replace(APP);
-  };
-  const setup=u=>swap(()=>{
-    setupMode=true;main.className='signup step2 setup';
-    $('title').textContent='Set up your profile';
-    reveal();
-    history.pushState({v:'setup'},'');
-    onBack=()=>run(async()=>{
-      if(u.isAnonymous)await A.deleteUser(u).catch(()=>A.signOut(auth));
-      else await A.signOut(auth);
-      location.reload();
-    });
-    $('authName').value=u.displayName||'';
-    $('authUsername').value=(u.email||'').split('@')[0].toLowerCase().replace(/[^a-z0-9_]/g,'_').slice(0,20);
-    $('btnAuthSubmit').textContent='Done';say('Choose a name and username',true);
-    $('authForm').onsubmit=e=>{
-      e.preventDefault();
-      const name=$('authName').value.trim(),user=$('authUsername').value.trim().toLowerCase().replace(/^@/,'');
-      if(!name)return say('Enter your name.');
-      if(!/^[a-z0-9_]{3,20}$/.test(user))return say('Username: 3-20 characters (a-z, 0-9, _).');
-      run(async()=>{
-        await ready;
-        await F.runTransaction(db,async t=>{
-          const h=F.doc(db,'usernames',user);
-          if((await t.get(h)).exists())throw new Error('TAKEN');
-          t.set(h,{uid:u.uid,at:F.serverTimestamp()});
-          t.set(F.doc(db,'users',u.uid),{username:user,display:name,email:u.email||'',isGuest:u.isAnonymous,createdAt:F.serverTimestamp(),lastSeen:F.serverTimestamp(),emailVerified:u.emailVerified});
-        });
-        go();
-      });
-    };
-  });
-  A.onAuthStateChanged(auth,async u=>{
-    if(!u){localStorage.removeItem('ready');reveal();return;}
-    if(!u.isAnonymous&&!u.emailVerified){reveal();return;}
-    current=u.uid;
-    if(u.providerData?.some(x=>x.providerId==='google.com'))localStorage.setItem('last',JSON.stringify({name:u.displayName,email:u.email}));
-    if(localStorage.getItem('ready')===u.uid)return go();
-    const m=u.metadata||{};
-    if(u.isAnonymous&&m.creationTime&&m.creationTime===m.lastSignInTime)return setup(u);
-    try{
-      await ready;
-      const d=await F.getDoc(F.doc(db,'users',u.uid));
-      if(d.exists()&&d.data().username)go();else setup(u);
-    }catch(e){console.error(e);reveal();say('Could not connect. Check your internet and reload.');}
+  document.addEventListener("pointerdown", (event) => {
+    const button = event.target.closest("#btnAuthSubmit, #btnGoogleAuth");
+    if (!button || button.disabled) return;
+    const box = button.getBoundingClientRect();
+    const x = event.clientX - box.left;
+    const y = event.clientY - box.top;
+    const size = 2 * Math.hypot(Math.max(x, box.width - x), Math.max(y, box.height - y));
+    const ripple = document.createElement("span");
+    ripple.className = "ripple";
+    ripple.style.cssText = `width:${size}px;height:${size}px;left:${x - size / 2}px;top:${y - size / 2}px`;
+    button.append(ripple);
+    ripple.onanimationend = () => ripple.remove();
   });
 
-  const CLIENT='1055284096143-ea00o5l199nd1g6ovmlgrs4alijl4s64.apps.googleusercontent.com';
-  const rand=()=>[...crypto.getRandomValues(new Uint8Array(16))].map(n=>n.toString(16).padStart(2,'0')).join('');
-  const signIn=token=>run(()=>A.signInWithCredential(auth,A.GoogleAuthProvider.credential(token)));
-  const redirect=hint=>{
-    const state=rand(),nonce=rand();
-    sessionStorage.setItem('oauth',JSON.stringify({state,nonce}));
-    location.assign('https://accounts.google.com/o/oauth2/v2/auth?'+new URLSearchParams({client_id:CLIENT,redirect_uri:location.origin+'/login.html',response_type:'id_token',scope:'openid email profile',...(typeof hint==='string'?{login_hint:hint}:{prompt:'select_account'}),state,nonce}));
-  };
-  $('btnGoogleAuth').onclick=()=>{
-    if(!window.google?.accounts?.id||!('IdentityCredential' in window))return redirect();
-    say('');
-    google.accounts.id.initialize({client_id:CLIENT,use_fedcm_for_prompt:true,callback:res=>signIn(res.credential)});
-    google.accounts.id.prompt(m=>{if(m.isSkippedMoment())redirect();});
-  };
-  let last=null;try{last=JSON.parse(localStorage.getItem('last'));}catch (err) {}
-  if(last?.email){
-    main.classList.add('known');
-    $('cont').hidden=false;
-    $('cont').querySelector('span').textContent='Continue as '+(last.name||'you');
-    $('cont').querySelector('small').textContent=last.email;
-    $('cont').onclick=()=>redirect(last.email);
-    $('btnGuestAuth').lastChild.textContent='Guest';
-    $('btnGoogleAuth').lastChild.textContent='Google';
-  }
-  const back=new URLSearchParams(location.hash.slice(1));
-  if(back.has('id_token')||back.has('error')){
-    const saved=JSON.parse(sessionStorage.getItem('oauth')||'{}');
-    sessionStorage.removeItem('oauth');
-    history.replaceState(null,'',location.pathname);
-    const token=back.get('id_token');
-    let nonce;try{nonce=JSON.parse(atob(token.split('.')[1].replace(/-/g,'+').replace(/_/g,'/'))).nonce;}catch (err) {}
-    if(token&&saved.state===back.get('state')&&saved.nonce===nonce)signIn(token);
-    else say('Google sign-in cancelled.');
-  }
-  $('btnGuestAuth').onclick=()=>{
-    const b=$('btnGuestAuth'),label=b.lastChild,text=label.textContent;
-    label.textContent='Please wait…';
-    run(()=>A.signInAnonymously(auth)).finally(()=>label.textContent=text);
-  };
-
-  $('forgot').onclick=()=>{
-    const email=$('authEmail').value.trim();
-    if(!email||!$('authEmail').checkValidity())return say('Enter your email first.');
-    run(async()=>{await A.sendPasswordResetEmail(auth,email);say('If this account exists, a reset link was sent.',true);});
-  };
-  $('authForm').onsubmit=e=>{
-    e.preventDefault();
-    const email=$('authEmail').value.trim().toLowerCase(),pass=$('authPassword').value;
-    const name=$('authName').value.trim(),user=$('authUsername').value.trim().toLowerCase().replace(/^@/,'');
-    if(view==='signup'){
-      if(!email||!$('authEmail').checkValidity())return say('Enter a valid email address.');
-      return open_('step2');
-    }
-    if(signup&&!name)return say('Enter your name.');
-    if(signup&&!/^[a-z0-9_]{3,20}$/.test(user))return say('Username: 3-20 characters (a-z, 0-9, _).');
-    if(!$('authEmail').checkValidity()||!email)return say('Enter a valid email address.');
-    if(pass.length<6)return say('Password must be at least 6 characters.');
-
-    run(async()=>{
-      if(!signup){
-        const c=await A.signInWithEmailAndPassword(auth,email,pass);
-        if(!c.user.emailVerified){
-          await A.sendEmailVerification(c.user).catch(()=>{});
-          await A.signOut(auth);
-          say('Verify your email first. Check your inbox.');
-        }
-        return;
+  document.getElementById("theme").onclick = (event) => {
+    const root = document.documentElement;
+    const button = event.currentTarget;
+    const flip = () => {
+      const light = root.classList.toggle("light");
+      try {
+        localStorage.setItem("theme", light ? "light" : "dark");
+      } catch (error) {
+        console.warn(error);
       }
-      const c=await A.createUserWithEmailAndPassword(auth,email,pass);
-      try{
-        await ready;
-        await F.runTransaction(db,async t=>{
-          const h=F.doc(db,'usernames',user);
-          if((await t.get(h)).exists())throw new Error('TAKEN');
-          t.set(h,{uid:c.user.uid});
-          t.set(F.doc(db,'users',c.user.uid),{username:user,display:name,email,createdAt:F.serverTimestamp(),lastSeen:F.serverTimestamp(),emailVerified:false});
-        });
-      }catch(err){await A.deleteUser(c.user).catch(()=>{});throw err;}
-      await A.sendEmailVerification(c.user);
-      await A.signOut(auth);
-      open_('login');
-      say('Verification email sent. Verify, then sign in.',true);
+    };
+    button.classList.toggle("spin");
+    if (!document.startViewTransition || matchMedia("(prefers-reduced-motion: reduce)").matches) return flip();
+
+    const box = button.getBoundingClientRect();
+    const x = box.left + box.width / 2;
+    const y = box.top + box.height / 2;
+    const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+
+    document.startViewTransition(flip).ready.then(() => {
+      const size = Math.ceil((radius * 2) / 0.7);
+      const mask = "radial-gradient(circle closest-side, #000 70%, transparent 100%)";
+      const frame = (diameter, left, top) => ({
+        maskImage: mask,
+        webkitMaskImage: mask,
+        maskRepeat: "no-repeat",
+        webkitMaskRepeat: "no-repeat",
+        maskSize: `${diameter}px ${diameter}px`,
+        webkitMaskSize: `${diameter}px ${diameter}px`,
+        maskPosition: `${left}px ${top}px`,
+        webkitMaskPosition: `${left}px ${top}px`
+      });
+      root.animate([frame(0, x, y), frame(size, x - size / 2, y - size / 2)], {
+        duration: 600,
+        easing: "ease-in-out",
+        fill: "both",
+        pseudoElement: "::view-transition-new(root)"
+      });
     });
   };
-}catch(e){console.error(e);reveal();say('Could not connect. Check your internet and reload.');}
+</script>
+
+<script type="module">
+const SDK = "https://www.gstatic.com/firebasejs/12.19.0/firebase-";
+const CHAT_PAGE = "./index.html";
+const GOOGLE_CLIENT_ID = "1055284096143-ea00o5l199nd1g6ovmlgrs4alijl4s64.apps.googleusercontent.com";
+const FIREBASE_CONFIG = {
+  apiKey: "AIzaSyDZWHHSGkbdN5NLRdBKwecHHf7m2yu5cAk",
+  authDomain: "yuki-820b3.firebaseapp.com",
+  projectId: "yuki-820b3",
+  storageBucket: "yuki-820b3.firebasestorage.app",
+  messagingSenderId: "1055284096143",
+  appId: "1:1055284096143:web:f9463859371eb606db14fa"
+};
+const ERRORS = {
+  "timeout": "No response. Open the hosted link in Chrome or Safari, not a preview or in-app browser.",
+  "auth/operation-not-supported-in-this-environment": "Sign-in does not work here. Open the hosted link in Chrome or Safari.",
+  "auth/too-many-requests": "Too many attempts. Try again later.",
+  "auth/user-disabled": "This account is disabled.",
+  "auth/invalid-email": "Enter a valid email address.",
+  "auth/invalid-credential": "Sign-in rejected. Check your password, or the Google client ID in Firebase.",
+  "auth/unauthorized-domain": "Add this domain in Firebase > Authentication > Authorized domains.",
+  "auth/operation-not-allowed": "Enable this sign-in method in Firebase Authentication.",
+  "auth/popup-blocked": "Popup blocked. Allow popups and try again.",
+  "auth/popup-closed-by-user": "Google sign-in cancelled.",
+  "auth/network-request-failed": "Network error. Check your connection."
+};
+
+const $ = (id) => document.getElementById(id);
+const main = document.querySelector("main");
+const buttons = ["btnGoogleAuth", "btnAuthSubmit"].map($);
+const isHosted = /^https?:$/.test(location.protocol);
+
+let setupMode = false;
+let onSetupBack = () => {};
+let Auth, Store, auth, db;
+
+function say(text, ok) {
+  $("msg").textContent = text;
+  $("msg").className = ok ? "ok" : "";
+}
+
+function setBusy(busy) {
+  buttons.forEach((button) => (button.disabled = busy));
+}
+
+async function run(task) {
+  if (!isHosted) return say("This file is opened locally. Host it (https) to sign in.");
+  setBusy(true);
+  let timer;
+  const timeout = new Promise((_, reject) => {
+    timer = setTimeout(() => reject({ code: "timeout" }), 30000);
+  });
+  try {
+    await Promise.race([task(), timeout]);
+  } catch (error) {
+    console.error(error);
+    const fallback = error.message === "TAKEN" ? "Username already taken." : "Failed: " + (error.code || error.message);
+    say(ERRORS[error.code] || fallback);
+  } finally {
+    clearTimeout(timer);
+    setBusy(false);
+  }
+}
+
+function showLogin() {
+  main.className = "login" + (main.classList.contains("known") ? " known" : "");
+  $("title").textContent = "Log in to Nyktara";
+  $("btnAuthSubmit").textContent = "Login";
+  $("authPassword").autocomplete = "current-password";
+  $("back").style.display = "none";
+  say("");
+}
+
+function reveal() {
+  document.documentElement.classList.remove("boot");
+  clearTimeout(bootTimer);
+}
+
+const bootTimer = setTimeout(reveal, 8000);
+if (!isHosted) reveal();
+showLogin();
+
+$("back").onclick = () => history.back();
+addEventListener("popstate", () => (setupMode ? onSetupBack() : showLogin()));
+
+$("eye").onclick = () => {
+  const input = $("authPassword");
+  input.type = input.type === "password" ? "text" : "password";
+  $("eye").style.opacity = input.type === "text" ? 0.5 : 1;
+};
+
+$("privacyLink").onclick = () => location.assign("./privacy.html");
+$("authForm").onsubmit = (event) => event.preventDefault();
+
+function openChat(uid) {
+  const hops = JSON.parse(sessionStorage.getItem("hops") || "[]").filter((time) => Date.now() - time < 30000);
+  if (hops.length >= 3) {
+    reveal();
+    say("Could not open the chat. Reload the page.");
+    return;
+  }
+  sessionStorage.setItem("hops", JSON.stringify([...hops, Date.now()]));
+  localStorage.setItem("ready", uid);
+  location.replace(CHAT_PAGE);
+}
+
+function setupProfile(user, firestoreReady) {
+  setupMode = true;
+  main.className = "signup step2 setup";
+  $("back").style.display = "";
+  $("title").textContent = "Set up your profile";
+  reveal();
+  history.pushState({ v: "setup" }, "");
+
+  onSetupBack = () => run(async () => {
+    if (user.isAnonymous) await Auth.deleteUser(user).catch(() => Auth.signOut(auth));
+    else await Auth.signOut(auth);
+    location.reload();
+  });
+
+  $("authName").value = user.displayName || "";
+  $("authUsername").value = (user.email || "").split("@")[0].toLowerCase().replace(/[^a-z0-9_]/g, "_").slice(0, 20);
+  $("btnAuthSubmit").textContent = "Done";
+  say("Choose a name and username", true);
+
+  $("authForm").onsubmit = (event) => {
+    event.preventDefault();
+    const name = $("authName").value.trim();
+    const username = $("authUsername").value.trim().toLowerCase().replace(/^@/, "");
+    if (!name) return say("Enter your name.");
+    if (!/^[a-z0-9_]{3,20}$/.test(username)) return say("Username: 3-20 characters (a-z, 0-9, _).");
+
+    run(async () => {
+      await firestoreReady;
+      await Store.runTransaction(db, async (transaction) => {
+        const usernameRef = Store.doc(db, "usernames", username);
+        if ((await transaction.get(usernameRef)).exists()) throw new Error("TAKEN");
+        transaction.set(usernameRef, { uid: user.uid, at: Store.serverTimestamp() });
+        transaction.set(Store.doc(db, "users", user.uid), {
+          username,
+          display: name,
+          email: user.email || "",
+          isGuest: user.isAnonymous,
+          createdAt: Store.serverTimestamp(),
+          lastSeen: Store.serverTimestamp(),
+          emailVerified: user.emailVerified
+        });
+      });
+      openChat(user.uid);
+    });
+  };
+}
+
+try {
+  const firestoreModule = import("/js/fs.js");
+  const [appModule, authModule] = await Promise.all([import(SDK + "app.js"), import(SDK + "auth.js")]);
+  Auth = authModule;
+
+  const app = appModule.initializeApp(FIREBASE_CONFIG);
+  auth = Auth.initializeAuth(app, {
+    persistence: [Auth.indexedDBLocalPersistence, Auth.browserLocalPersistence]
+  });
+
+  const firestoreReady = firestoreModule.then((module) => {
+    Store = module;
+    db = module.getFirestore(app);
+  });
+  firestoreReady.catch((error) => {
+    console.error(error);
+    say("Could not connect. Reload the page.");
+  });
+
+  Auth.onAuthStateChanged(auth, async (user) => {
+    if (!user) {
+      localStorage.removeItem("ready");
+      reveal();
+      return;
+    }
+    if (!user.isAnonymous && !user.emailVerified) {
+      reveal();
+      return;
+    }
+    if (user.providerData?.some((item) => item.providerId === "google.com")) {
+      localStorage.setItem("last", JSON.stringify({ name: user.displayName, email: user.email }));
+    }
+    if (localStorage.getItem("ready") === user.uid) return openChat(user.uid);
+
+    try {
+      await firestoreReady;
+      const profile = await Store.getDoc(Store.doc(db, "users", user.uid));
+      if (profile.exists() && profile.data().username) openChat(user.uid);
+      else setupProfile(user, firestoreReady);
+    } catch (error) {
+      console.error(error);
+      reveal();
+      say("Could not connect. Check your internet and reload.");
+    }
+  });
+
+  const signInWithGoogle = (idToken) =>
+    run(() => Auth.signInWithCredential(auth, Auth.GoogleAuthProvider.credential(idToken)));
+
+  const randomHex = () =>
+    [...crypto.getRandomValues(new Uint8Array(16))].map((byte) => byte.toString(16).padStart(2, "0")).join("");
+
+  const redirectToGoogle = (email) => {
+    const state = randomHex();
+    const nonce = randomHex();
+    sessionStorage.setItem("oauth", JSON.stringify({ state, nonce }));
+    location.assign("https://accounts.google.com/o/oauth2/v2/auth?" + new URLSearchParams({
+      client_id: GOOGLE_CLIENT_ID,
+      redirect_uri: location.origin + "/login.html",
+      response_type: "id_token",
+      scope: "openid email profile",
+      ...(typeof email === "string" ? { login_hint: email } : { prompt: "select_account" }),
+      state,
+      nonce
+    }));
+  };
+
+  $("btnGoogleAuth").onclick = () => {
+    if (!window.google?.accounts?.id || !("IdentityCredential" in window)) return redirectToGoogle();
+    say("");
+    google.accounts.id.initialize({
+      client_id: GOOGLE_CLIENT_ID,
+      use_fedcm_for_prompt: true,
+      callback: (response) => signInWithGoogle(response.credential)
+    });
+    google.accounts.id.prompt((notice) => {
+      if (notice.isSkippedMoment()) redirectToGoogle();
+    });
+  };
+
+  let last = null;
+  try {
+    last = JSON.parse(localStorage.getItem("last"));
+  } catch (error) {
+    console.warn(error);
+  }
+  if (last?.email) {
+    main.classList.add("known");
+    $("cont").hidden = false;
+    $("cont").querySelector("span").textContent = "Continue as " + (last.name || "you");
+    $("cont").querySelector("small").textContent = last.email;
+    $("cont").onclick = () => redirectToGoogle(last.email);
+    $("btnGoogleAuth").lastChild.textContent = "Google";
+  }
+
+  const hash = new URLSearchParams(location.hash.slice(1));
+  if (hash.has("id_token") || hash.has("error")) {
+    const saved = JSON.parse(sessionStorage.getItem("oauth") || "{}");
+    sessionStorage.removeItem("oauth");
+    history.replaceState(null, "", location.pathname);
+
+    const idToken = hash.get("id_token");
+    let nonce;
+    try {
+      nonce = JSON.parse(atob(idToken.split(".")[1].replace(/-/g, "+").replace(/_/g, "/"))).nonce;
+    } catch (error) {
+      console.warn(error);
+    }
+    if (idToken && saved.state === hash.get("state") && saved.nonce === nonce) signInWithGoogle(idToken);
+    else say("Google sign-in cancelled.");
+  }
+
+  const validEmail = () => $("authEmail").value.trim() && $("authEmail").checkValidity();
+
+  $("forgot").onclick = () => {
+    if (!validEmail()) return say("Enter your email first.");
+    run(async () => {
+      await Auth.sendPasswordResetEmail(auth, $("authEmail").value.trim());
+      say("If this account exists, a reset link was sent.", true);
+    });
+  };
+
+  $("authForm").onsubmit = (event) => {
+    event.preventDefault();
+    const email = $("authEmail").value.trim().toLowerCase();
+    const password = $("authPassword").value;
+    if (!validEmail()) return say("Enter a valid email address.");
+    if (password.length < 6) return say("Password must be at least 6 characters.");
+
+    run(async () => {
+      const { user } = await Auth.signInWithEmailAndPassword(auth, email, password);
+      if (user.emailVerified) return;
+      await Auth.sendEmailVerification(user).catch(() => {});
+      await Auth.signOut(auth);
+      say("Verify your email first. Check your inbox.");
+    });
+  };
+} catch (error) {
+  console.error(error);
+  reveal();
+  say("Could not connect. Check your internet and reload.");
+}
 </script>
 </body>
 </html>

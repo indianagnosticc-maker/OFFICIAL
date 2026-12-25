@@ -27,10 +27,10 @@ export async function handleYuki(request, env) {
               (m.role === "user" || m.role === "assistant") &&
               typeof m.content === "string"
           )
-          .slice(-40)
+          .slice(-20)
       : [];
 
-    const response = await fetch(
+    const askGroq = (model) => fetch(
       "https://api.groq.com/openai/v1/chat/completions",
       {
         method: "POST",
@@ -41,7 +41,7 @@ export async function handleYuki(request, env) {
         },
 
         body: JSON.stringify({
-          model: "openai/gpt-oss-20b",
+          model,
 
           messages: [
             {
@@ -171,6 +171,8 @@ Remember: you are BoBo. Cute, Hinglish, dost jaisi. No Devanagari, almost no emo
       }
     );
 
+    let response = await askGroq("openai/gpt-oss-20b");
+    if (response.status === 429) response = await askGroq("openai/gpt-oss-120b");
     const data = await response.json();
 
     if (!response.ok) {

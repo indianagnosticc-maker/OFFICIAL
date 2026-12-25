@@ -8,5 +8,8 @@
     "html_handling": "none",
     "run_worker_first": true
   },
-  "keep_vars": true
+  "keep_vars": true,
+  "d1_databases": [{ "binding": "DB", "database_name": "nyktara-db", "database_id": "372987e5-1735-4dd9-914d-a0d1a066f6d3" }],
+  "durable_objects": { "bindings": [{ "name": "HUB", "class_name": "Hub" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Hub"] }]
 }
